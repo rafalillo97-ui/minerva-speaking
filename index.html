@@ -39,6 +39,7 @@ ol{padding-left:20px;line-height:1.6}
 .ctl[hidden]{display:none}.ctl .btn{padding:10px 18px;font-size:15px}.ctl p{margin:0;font-size:15px;text-align:center;flex-basis:100%}
 .btn.st{background:#e8edf5;color:var(--azul)}.btn.can{background:#fff;color:var(--rojo);box-shadow:inset 0 0 0 2px var(--rojo)}
 ol.partes{font-size:17px;line-height:1.7}
+.foto{display:block;width:100%;max-height:48vh;object-fit:contain;border-radius:10px;background:#0b1424;margin:10px 0 6px}
 </style>
 </head>
 <body>
@@ -74,13 +75,13 @@ function medidor(el){if(!ctx)return;const d=new Uint8Array(an.fftSize);let vivo=
 
 function mmss(t){return t>=60?(Math.floor(t/60)+' min'+(t%60?' '+(t%60)+' s':'')):t+' s'}
 function partesHtml(){const G=[];S.preguntas.forEach(p=>{let g=G.find(x=>x.t===p.titulo);if(!g)G.push(g={t:p.titulo,n:0,prep:p.prep,resp:p.resp,larga:!!(p.lista&&p.lista.length)});g.n+=g.larga?p.lista.length:1});
-  return '<ol class="partes">'+G.map(g=>'<li><b>'+esc(g.t)+'</b>: '+g.n+' preguntas'+(g.larga?' relacionadas · '+mmss(g.prep)+' para preparar y '+mmss(g.resp)+' para hablar':' · '+mmss(g.resp)+' cada una')+'.</li>').join('')+'</ol>'}
+  return '<ol class="partes">'+G.map(g=>'<li><b>'+esc(g.t)+'</b>: '+g.n+(g.n===1?' pregunta':' preguntas')+(g.larga?' relacionadas · '+mmss(g.prep)+' para preparar y '+mmss(g.resp)+' para hablar':' · '+mmss(g.resp)+' cada una')+'.</li>').join('')+'</ol>'}
 async function inicio(){
   if(!TICKET||!API)return error('Falta el pase de la sesión. Abre el speaking desde la plataforma.');
   if(!navigator.mediaDevices||!window.MediaRecorder)return error('Este navegador no puede grabar audio. Usa Chrome o Edge (en el móvil, Chrome).');
   try{S=await api({accion:'inicio'})}catch(e){return error(e.message)}
   pinta('<h2>Speaking'+(S.area?' · '+esc(S.area)+' · sesión '+S.sesion+' de '+(S.total||20):'')+'</h2><h1>Hola'+(S.nombre?', '+esc(S.nombre):'')+'</h1>'+(S.prueba?'<div class="aviso">Sesión de prueba del tutor: no se guarda ni se corrige.</div>':'')+
-    '<p>Vas a contestar <b>'+S.preguntas.reduce((n,p)=>n+(p.lista&&p.lista.length?p.lista.length:1),0)+' preguntas</b> en cuatro partes (unos 20 minutos). Cada pregunta aparece en pantalla y se lee en voz alta. Pulsa <b>«Responder»</b> y habla hasta que se acabe el tiempo; si terminas antes, pulsa «He terminado».</p>'+
+    '<p>Vas a contestar <b>'+S.preguntas.reduce((n,p)=>n+(p.lista&&p.lista.length?p.lista.length:1),0)+' preguntas</b> en '+new Set(S.preguntas.map(p=>p.titulo)).size+' partes (unos '+Math.round(S.preguntas.reduce((n,p)=>n+(p.prep||0)+(p.resp||0)+10,0)/60)+' minutos). Cada pregunta aparece en pantalla y se lee en voz alta. Pulsa <b>«Responder»</b> y habla hasta que se acabe el tiempo; si terminas antes, pulsa «He terminado».</p>'+
     partesHtml()+
     '<div class="aviso">Busca un sitio tranquilo. Habla solo en inglés, con frases completas, y desarrolla tus respuestas: da detalles, razones y ejemplos. Se evalúa con los criterios del <b>STANAG 6001</b>.</div>'+
     '<p><b>Primero, prueba tu micrófono:</b></p><div class="nivel"><i id="niv"></i></div><div class="fila"><button class="btn gh" id="bMic">Activar el micrófono</button><button class="btn oro" id="bEmp" disabled>Empezar la sesión</button></div><div class="estado" id="est"></div>');
@@ -98,7 +99,7 @@ async function pregunta(){
   prog();
   if(PARADA||i>=S.preguntas.length)return terminar();
   const P=S.preguntas[i],lista=P.lista&&P.lista.length?'<ol class="preg">'+P.lista.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<div class="preg">'+esc(P.texto)+'</div>';
-  pinta('<span class="etq">'+esc(P.titulo)+' · pregunta '+(i+1)+' de '+S.preguntas.length+'</span>'+lista+'<div class="reloj" id="rel">'+(P.prep?'1:00':'')+'</div><div class="estado" id="est">Escucha la pregunta…</div><div class="fila" style="justify-content:center"><button class="btn" id="bRes" disabled>Responder</button></div>');
+  pinta('<span class="etq">'+esc(P.titulo)+' · pregunta '+(i+1)+' de '+S.preguntas.length+'</span>'+(P.img?'<img class="foto" src="'+esc(P.img)+'"'+(P.img2?' onerror="if(this.src!==this.dataset.b)this.src=this.dataset.b" data-b="'+esc(P.img2)+'"':'')+' alt="Foto para describir">':'')+lista+'<div class="reloj" id="rel">'+(P.prep?'1:00':'')+'</div><div class="estado" id="est">Escucha la pregunta…</div><div class="fila" style="justify-content:center"><button class="btn" id="bRes" disabled>Responder</button></div>');
   await leer(P.texto);
   if(PARADA||CANCELADA)return;
   if(P.prep){
@@ -115,7 +116,7 @@ function responder(P){
   const tipo=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
   const rec=new MediaRecorder(stream,tipo?{mimeType:tipo}:undefined),trozos=[];let texto='',interino='',reco=null,activo=true;const t0=Date.now();
   rec.ondataavailable=e=>{if(e.data&&e.data.size)trozos.push(e.data)};
-  pinta('<span class="etq">'+esc(P.titulo)+' · pregunta '+(i+1)+' de '+S.preguntas.length+'</span>'+(P.lista&&P.lista.length?'<ol class="preg">'+P.lista.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<div class="preg">'+esc(P.texto)+'</div>')+
+  pinta('<span class="etq">'+esc(P.titulo)+' · pregunta '+(i+1)+' de '+S.preguntas.length+'</span>'+(P.img?'<img class="foto" src="'+esc(P.img)+'"'+(P.img2?' onerror="if(this.src!==this.dataset.b)this.src=this.dataset.b" data-b="'+esc(P.img2)+'"':'')+' alt="Foto para describir">':'')+(P.lista&&P.lista.length?'<ol class="preg">'+P.lista.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<div class="preg">'+esc(P.texto)+'</div>')+
     '<div class="reloj" id="rel"></div><div class="estado"><span class="punto"></span>Grabando tu respuesta…</div><div class="nivel"><i id="niv"></i></div><div class="tr" id="tr"></div><div class="fila" style="justify-content:center"><button class="btn rec" id="bFin" disabled>He terminado</button></div>');
   medidor($('#niv'));
   if(SR){reco=new SR();reco.lang='en-GB';reco.continuous=true;reco.interimResults=true;
