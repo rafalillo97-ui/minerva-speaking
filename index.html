@@ -35,19 +35,24 @@ ol{padding-left:20px;line-height:1.6}
 .ok{background:#e8f5e9;border-left:4px solid var(--verde);padding:10px 12px;border-radius:8px}
 .tr{font-style:italic;color:var(--gris);font-size:14px;min-height:20px;margin-top:6px}
 .etq{display:inline-block;background:#e8edf5;color:var(--azul);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.ctl{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e7ef;box-shadow:0 -4px 18px rgba(11,42,91,.08);padding:10px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.ctl[hidden]{display:none}.ctl .btn{padding:10px 18px;font-size:15px}.ctl p{margin:0;font-size:15px;text-align:center;flex-basis:100%}
+.btn.st{background:#e8edf5;color:var(--azul)}.btn.can{background:#fff;color:var(--rojo);box-shadow:inset 0 0 0 2px var(--rojo)}
+ol.partes{font-size:17px;line-height:1.7}
 </style>
 </head>
 <body>
 <header><div><b>MINERVA</b><small>Inglés · Speaking · STANAG 6001</small></div></header>
 <div class="prog"><i id="prog"></i></div>
 <main><div class="card" id="c"><p>Cargando la sesión…</p></div></main>
+<div class="ctl" id="ctl" hidden></div>
 <script>
 (function(){
 'use strict';
 const $=s=>document.querySelector(s),C=$('#c');
 const H=new URLSearchParams(location.hash.slice(1)),TICKET=H.get('t')||'',API=H.get('api')||'';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=null,stream=null,ctx=null,an=null,i=0;const TR=[],DU=[],SUBIDAS=[];
+let S=null,stream=null,ctx=null,an=null,i=0,PARADA=false,CANCELADA=false,CUR={fin:null,para:null,cancel:null};const TR=[],DU=[],SUBIDAS=[];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 history.replaceState(null,'',location.pathname); // el pase no queda en la barra de direcciones
 
@@ -69,7 +74,7 @@ function medidor(el){if(!ctx)return;const d=new Uint8Array(an.fftSize);let vivo=
 
 function mmss(t){return t>=60?(Math.floor(t/60)+' min'+(t%60?' '+(t%60)+' s':'')):t+' s'}
 function partesHtml(){const G=[];S.preguntas.forEach(p=>{let g=G.find(x=>x.t===p.titulo);if(!g)G.push(g={t:p.titulo,n:0,prep:p.prep,resp:p.resp,larga:!!(p.lista&&p.lista.length)});g.n+=g.larga?p.lista.length:1});
-  return '<ol>'+G.map(g=>'<li><b>'+esc(g.t)+'</b>: '+g.n+' preguntas'+(g.larga?' relacionadas · '+mmss(g.prep)+' para preparar y '+mmss(g.resp)+' para hablar':' · '+mmss(g.resp)+' cada una')+'.</li>').join('')+'</ol>'}
+  return '<ol class="partes">'+G.map(g=>'<li><b>'+esc(g.t)+'</b>: '+g.n+' preguntas'+(g.larga?' relacionadas · '+mmss(g.prep)+' para preparar y '+mmss(g.resp)+' para hablar':' · '+mmss(g.resp)+' cada una')+'.</li>').join('')+'</ol>'}
 async function inicio(){
   if(!TICKET||!API)return error('Falta el pase de la sesión. Abre el speaking desde la plataforma.');
   if(!navigator.mediaDevices||!window.MediaRecorder)return error('Este navegador no puede grabar audio. Usa Chrome o Edge (en el móvil, Chrome).');
@@ -85,18 +90,21 @@ async function inicio(){
       medidor($('#niv'));$('#bMic').disabled=true;$('#bEmp').disabled=false;$('#est').textContent='Di algo en voz alta: la barra verde tiene que moverse.'+(SR?'':' (Tu navegador no transcribe la voz; usa Chrome para que se pueda corregir.)')}
     catch(e){$('#est').innerHTML='<span style="color:var(--rojo)">No hay permiso para usar el micrófono. Pulsa el candado de la barra de direcciones, permite el micrófono y vuelve a intentarlo.</span>'}
   };
-  $('#bEmp').onclick=()=>{if(ctx&&ctx.state==='suspended')ctx.resume();pregunta()};
+  $('#bEmp').onclick=()=>{if(ctx&&ctx.state==='suspended')ctx.resume();barra();pregunta()};
 }
 
 async function pregunta(){
+  if(CANCELADA)return;
   prog();
-  if(i>=S.preguntas.length)return terminar();
+  if(PARADA||i>=S.preguntas.length)return terminar();
   const P=S.preguntas[i],lista=P.lista&&P.lista.length?'<ol class="preg">'+P.lista.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'<div class="preg">'+esc(P.texto)+'</div>';
   pinta('<span class="etq">'+esc(P.titulo)+' · pregunta '+(i+1)+' de '+S.preguntas.length+'</span>'+lista+'<div class="reloj" id="rel">'+(P.prep?'1:00':'')+'</div><div class="estado" id="est">Escucha la pregunta…</div><div class="fila" style="justify-content:center"><button class="btn" id="bRes" disabled>Responder</button></div>');
   await leer(P.texto);
+  if(PARADA||CANCELADA)return;
   if(P.prep){
     $('#est').textContent='Tienes 1 minuto para preparar tu respuesta. Puedes empezar antes.';$('#bRes').disabled=false;
-    await new Promise(ok=>{const para=cuenta(P.prep,$('#rel'),ok);$('#bRes').onclick=()=>{para();ok()}});
+    await new Promise(ok=>{const para=cuenta(P.prep,$('#rel'),ok);CUR.para=para;$('#bRes').onclick=()=>{para();ok()}});
+    if(PARADA||CANCELADA)return;
     return responder(P);
   }
   $('#rel').textContent=Math.floor(P.resp/60)+':'+String(P.resp%60).padStart(2,'0');
@@ -117,27 +125,46 @@ function responder(P){
   setTimeout(()=>{const b=$('#bFin');if(b)b.disabled=false},Math.min(10000,P.resp*400));
   let parado=false;
   const fin=()=>{if(parado)return;parado=true;activo=false;para();try{reco&&reco.stop()}catch(e){}
-    rec.onstop=()=>{const seg=Math.round((Date.now()-t0)/1000),blob=new Blob(trozos,{type:rec.mimeType||tipo||'audio/webm'}),n=i;
+    CUR.fin=null;CUR.cancel=null;
+    rec.onstop=()=>{if(CANCELADA)return;const seg=Math.round((Date.now()-t0)/1000),blob=new Blob(trozos,{type:rec.mimeType||tipo||'audio/webm'}),n=i;
       setTimeout(()=>{TR[n]=(texto+' '+interino).trim();DU[n]=seg;SUBIDAS.push(subir(n,blob));i++;pregunta()},700)};
     rec.stop()};
-  const para=cuenta(P.resp,$('#rel'),fin);$('#bFin').onclick=fin;
+  const para=cuenta(P.resp,$('#rel'),fin);$('#bFin').onclick=fin;CUR.para=para;CUR.fin=fin;
+  CUR.cancel=()=>{parado=true;activo=false;para();try{reco&&reco.stop()}catch(e){}try{rec.stop()}catch(e){}};
 }
 function subir(n,blob){
   return new Promise(ok=>{const r=new FileReader();r.onload=()=>api({accion:'audio',n:n,mime:blob.type,base64:String(r.result).split(',')[1]}).then(()=>ok(true)).catch(()=>ok(false));r.onerror=()=>ok(false);r.readAsDataURL(blob)});
 }
+function barra(ver){const b=$('#ctl');if(ver===false){b.hidden=true;b.innerHTML='';return}b.hidden=false;
+  b.innerHTML='<button class="btn st" id="bParar">⏸ Parar y enviar</button><button class="btn can" id="bCan">✕ Cancelar sesión</button>';
+  $('#bParar').onclick=()=>confirma('¿Parar la sesión? Se enviará y se corregirá solo lo que has contestado hasta ahora'+(CUR.fin?', incluida la respuesta que estás grabando':'')+'.','Sí, parar y enviar',parar);
+  $('#bCan').onclick=()=>confirma('¿Cancelar la sesión? No se guardará ni se corregirá nada de lo que has contestado.','Sí, cancelar',cancelar)}
+function confirma(txt,si,fn){const b=$('#ctl');b.innerHTML='<p>'+esc(txt)+'</p><button class="btn can" id="bSi">'+esc(si)+'</button><button class="btn st" id="bNo">Seguir con la sesión</button>';$('#bSi').onclick=fn;$('#bNo').onclick=()=>barra()}
+function parar(){if(PARADA||CANCELADA)return;PARADA=true;barra(false);try{speechSynthesis.cancel()}catch(e){}
+  if(CUR.fin){CUR.fin();return}
+  try{CUR.para&&CUR.para()}catch(e){}terminar()}
+async function cancelar(){if(CANCELADA)return;CANCELADA=true;barra(false);try{speechSynthesis.cancel()}catch(e){}
+  try{CUR.cancel&&CUR.cancel()}catch(e){}try{CUR.para&&CUR.para()}catch(e){}
+  try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  pinta('<h1>Cancelando…</h1>');
+  try{await api({accion:'cancelar'},3)}catch(e){}
+  pinta('<h1>Sesión cancelada</h1><div class="ok">No se ha guardado ni se va a corregir nada de esta sesión. Cuando quieras, puedes empezarla otra vez desde la plataforma.</div>'+(S&&S.plataforma?'<div class="fila"><a class="btn" href="'+esc(S.plataforma)+'">Volver a Minerva</a></div>':''))}
 async function terminar(){
+  if(terminar.ya)return;terminar.ya=true;barra(false);
+  const hasta=PARADA?i:null;
   $('#prog').style.width='100%';
   pinta('<h1>Enviando tu sesión…</h1><p>No cierres esta pestaña hasta que termine.</p><div class="nivel"><i style="width:60%;background:var(--oro)"></i></div>');
   try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}
   const res=await Promise.all(SUBIDAS);
-  try{await api({accion:'fin',transcripciones:S.preguntas.map((p,k)=>TR[k]||''),duraciones:S.preguntas.map((p,k)=>DU[k]||0)},4)}
+  let rf;try{rf=await api({accion:'fin',hasta:hasta,transcripciones:S.preguntas.map((p,k)=>TR[k]||''),duraciones:S.preguntas.map((p,k)=>DU[k]||0)},4)}
   catch(e){return pinta('<h1>No se ha podido enviar</h1><div class="error">'+esc(e.message)+'</div><p>Comprueba tu conexión. Si el problema sigue, avisa a tu tutor.</p>')}
   const fallos=res.filter(x=>!x).length;
-  pinta('<h1>¡Sesión terminada!</h1>'+(S.prueba?'<div class="ok">Era una sesión de prueba: no se ha guardado.</div>':'<div class="ok">Tu sesión se ha enviado. La evaluaremos con los criterios del STANAG 6001 y verás tu nivel y las propuestas de mejora en la plataforma, en <b>Examen SLP › Speaking</b>.</div>')+
+  if(hasta===0||(rf&&rf.vacia))return pinta('<h1>Sesión parada</h1><div class="aviso">No habías contestado ninguna pregunta, así que no se ha guardado nada. Puedes empezar la sesión otra vez desde la plataforma.</div>'+(S.plataforma?'<div class="fila"><a class="btn" href="'+esc(S.plataforma)+'">Volver a Minerva</a></div>':''));
+  pinta('<h1>¡Sesión terminada!</h1>'+(hasta!==null?'<p class="aviso">Paraste la sesión: se corregirán solo las <b>'+hasta+'</b> preguntas que contestaste.</p>':'')+(S.prueba?'<div class="ok">Era una sesión de prueba: no se ha guardado.</div>':'<div class="ok">Tu sesión se ha enviado. La evaluaremos con los criterios del STANAG 6001 y verás tu nivel y las propuestas de mejora en la plataforma, en <b>Examen SLP › Speaking</b>.</div>')+
     (fallos?'<p class="aviso">'+fallos+' grabación(es) no se han podido subir, pero tus respuestas escritas sí se han guardado.</p>':'')+
     '<p>Tu próxima sesión será dentro de 5 días.</p>'+(S.plataforma?'<div class="fila"><a class="btn" href="'+esc(S.plataforma)+'">Volver a Minerva</a></div>':''));
 }
-window.addEventListener('beforeunload',e=>{if(S&&i>0&&i<S.preguntas.length){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(S&&i>0&&i<S.preguntas.length&&!CANCELADA&&!terminar.ya){e.preventDefault();e.returnValue=''}});
 inicio();
 })();
 </script>
