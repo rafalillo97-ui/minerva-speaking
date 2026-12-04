@@ -7,103 +7,90 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   :root{
-    --nav:#0a2540; --nav2:#233b53; --gold:#c9a227; --navtext:#9eb5d2; --navlabel:#5f78a0;
-    --bg:#f4f6f8; --card:#ffffff; --ink:#15233a; --soft:#5a6b82;
-    --line:#e4e8ee; --blue:#1f6feb; --blue-d:#0f4ea8;
-    --ok:#1a7f4b; --okbg:#e7f6ee; --no:#b42318; --nobg:#fdecea; --warn:#9a5a00; --warnbg:#fdf3e2;
-    --chip:#eef2f7;
+    --nav:#0a2540; --nav2:#1c3a5c; --gold:#c9a227; --green:#2f6b2a; --navtext:#9eb5d2; --navlabel:#5f78a0;
+    --bg:#f4f6f8; --card:#ffffff; --ink:#15233a; --soft:#5a6b82; --line:#e4e8ee;
+    --blue:#1f6feb; --blue-d:#0f4ea8; --ok:#1a7f4b; --okbg:#e7f6ee; --no:#b42318; --nobg:#fdecea;
+    --warn:#9a5a00; --warnbg:#fdf3e2; --chip:#eef2f7;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
-    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex}
-  /* ---------- Barra lateral ---------- */
-  .side{width:244px;flex:none;background:var(--nav);color:var(--navtext);
-    height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:14px 10px;gap:4px;overflow-y:auto}
-  .brand{display:flex;gap:10px;align-items:center;padding:6px 8px 10px}
-  .brand .logo{width:38px;height:38px;border-radius:50%;background:#fff;flex:none;display:grid;place-items:center;overflow:hidden}
-  .brand .logo svg{width:30px;height:30px}
-  .brand b{color:#fff;font-weight:800;font-size:15px;letter-spacing:.3px;display:block}
-  .brand small{color:var(--navtext);font-size:12px}
-  .back{display:flex;align-items:center;gap:8px;background:#e9edf2;color:var(--nav);
-    border:0;border-radius:9px;padding:9px 12px;font-weight:600;font-size:13.5px;cursor:pointer;margin:2px 4px 10px;font-family:inherit}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex}
+  .side{width:248px;flex:none;background:var(--nav);color:var(--navtext);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:14px 10px;gap:3px;overflow-y:auto}
+  .brand{display:flex;gap:11px;align-items:center;padding:6px 8px 12px}
+  .brand .logo{width:46px;height:46px;border-radius:10px;background:#fff;flex:none;overflow:hidden;display:grid;place-items:center}
+  .brand .logo img{width:100%;height:100%;object-fit:cover}
+  .brand b{color:#fff;font-weight:800;font-size:14.5px;letter-spacing:.3px;display:block;line-height:1.1}
+  .brand small{color:var(--navtext);font-size:11.5px}
+  .back{display:flex;align-items:center;gap:8px;background:#e9edf2;color:var(--nav);border:0;border-radius:9px;padding:9px 12px;font-weight:600;font-size:13.5px;cursor:pointer;margin:2px 4px 10px;font-family:inherit}
   .back:hover{background:#fff}
-  .seclabel{color:var(--navlabel);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 12px 4px}
-  .navitem{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--navtext);font-weight:500;font-size:14px;border-left:3px solid transparent}
-  .navitem svg{width:18px;height:18px;flex:none;opacity:.9}
+  .seclabel{color:var(--navlabel);font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 12px 4px}
+  .navitem{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--navtext);font-weight:500;font-size:13.5px;border-left:3px solid transparent}
+  .navitem svg{width:18px;height:18px;flex:none;opacity:.92}
   .navitem:hover{background:#13304f;color:#dfe8f5}
   .navitem.on{background:var(--nav2);color:#fff;border-left-color:var(--gold)}
-  /* ---------- Contenido ---------- */
   .main{flex:1;min-width:0;height:100vh;overflow-y:auto}
-  .topbar{position:sticky;top:0;background:rgba(244,246,248,.92);backdrop-filter:blur(6px);
-    padding:16px 30px 10px;border-bottom:1px solid var(--line);z-index:5}
-  .crumb{font-size:12.5px;color:var(--soft)}
-  .h1{font-size:23px;font-weight:800;margin:3px 0 0}
-  .wrap{padding:22px 30px 60px;max-width:900px}
-  .sec{display:none;animation:fade .2s ease}
-  .sec.on{display:block}
+  .topbar{position:sticky;top:0;background:rgba(244,246,248,.94);backdrop-filter:blur(6px);padding:15px 28px 10px;border-bottom:1px solid var(--line);z-index:5}
+  .crumb{font-size:12px;color:var(--soft)}
+  .h1{font-size:22px;font-weight:800;margin:3px 0 0}
+  .wrap{padding:20px 28px 70px;max-width:920px}
+  .sec{display:none;animation:fade .2s ease}.sec.on{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-  .card h2{font-size:17px;margin:0 0 4px}
-  .card h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--blue-d);margin:16px 0 6px}
-  p{margin:.5em 0;text-align:justify;hyphens:auto}
-  .lead{color:var(--soft)}
-  ul{margin:.4em 0;padding-left:1.2em}
-  li{margin:.26em 0}
-  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--soft)}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:720px){.grid2{grid-template-columns:1fr}.side{width:68px}.side .brand b,.side .brand small,.side .seclabel,.side .navitem span,.side .back span{display:none}.navitem{justify-content:center}.wrap,.topbar{padding-left:16px;padding-right:16px}}
-  table{width:100%;border-collapse:collapse;margin:.5em 0;font-size:14px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:center}
-  th{background:var(--chip);font-weight:700}
-  td.l,th.l{text-align:left}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card h2{font-size:16.5px;margin:0 0 4px}
+  .card h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--blue-d);margin:16px 0 6px}
+  p{margin:.5em 0;text-align:justify;hyphens:auto}.lead{color:var(--soft)}
+  ul{margin:.4em 0;padding-left:1.15em}li{margin:.25em 0}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;color:var(--soft)}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin-top:10px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .field label{font-size:12px;font-weight:600;color:var(--soft)}
+  .field input,.field select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:15px;background:#fff}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--blue)}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 15px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.primary:hover{color:#fff}
+  table{width:100%;border-collapse:collapse;margin:.5em 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+  th{background:var(--chip);font-weight:700}td.l,th.l{text-align:left}
   .box{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:.5em 0}
   .box.ok{background:var(--okbg);border-color:#bfe6cf}.box.warn{background:var(--warnbg);border-color:#f0dcae}
   .box h4{margin:.1em 0 .3em;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
   .box.ok h4{color:var(--ok)}.box.warn h4{color:var(--warn)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
   .mark{display:inline-block;background:var(--okbg);color:var(--ok);border-radius:7px;padding:2px 9px;font-weight:700;font-size:13px}
-  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit}
-  .btn:hover{border-color:var(--blue);color:var(--blue)}
-  .btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-  .field{display:flex;flex-direction:column;gap:4px}
-  .field label{font-size:12px;font-weight:600;color:var(--soft)}
-  .field input,.field select{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:15px;background:#fff}
-  .field input:focus,.field select:focus{outline:none;border-color:var(--blue)}
-  .ppgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-  @media(max-width:620px){.ppgrid{grid-template-columns:1fr 1fr}}
-  .fig{border:1px solid var(--line);border-radius:11px;background:#fbfcfe;padding:6px}
-  .fig svg{width:100%;height:auto;display:block}
-  .media{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin:.4em 0}
-  @media(max-width:620px){.media{grid-template-columns:1fr}}
-  .video{border:1px solid var(--line);border-radius:11px;background:#0f1722;position:relative;min-height:150px;display:grid;place-items:center}
-  .video .play{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
-  .video .play::after{content:'';border-left:15px solid var(--blue);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
-  .video .tag{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#cdd6e0;font-size:11px}
-  .video .ttl{position:absolute;top:9px;left:11px;color:#fff;font-weight:600;font-size:12.5px}
-  .tutora{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#f6f8ff;border-radius:999px;padding:6px 13px;font-weight:600;font-size:13px;color:var(--blue-d);cursor:pointer}
-  .tutora.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-  .gauge{--p:0;width:84px;height:84px;border-radius:50%;flex:none;background:conic-gradient(var(--blue) calc(var(--p)*1%), #e7ebf1 0);display:grid;place-items:center}
-  .gauge .in{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
-  .gauge .big{font-size:20px;font-weight:800;line-height:1}
-  .gauge .lbl{font-size:9.5px;color:var(--soft)}
-  .ptbadge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--chip);font-weight:700;font-size:12px}
   .tag-ok{color:var(--ok);font-weight:700}.tag-no{color:var(--no);font-weight:700}
+  .ptbadge{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--chip);font-weight:700;font-size:12px}
   .overall{border-radius:9px;padding:11px 13px;font-weight:600;margin-top:10px}
   .overall.ok{background:var(--okbg);color:var(--ok)}.overall.no{background:var(--nobg);color:var(--no)}
-  .weekhead{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-  .weekbody{display:none;margin-top:8px}
-  .week.open .weekbody{display:block}
-  .week{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:.4em 0}
-  .daytag{display:inline-block;background:var(--nav);color:#fff;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;margin-right:6px}
-  .src{font-size:11.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:9px;margin-top:14px}
+  .gauge{--p:0;width:82px;height:82px;border-radius:50%;flex:none;background:conic-gradient(var(--blue) calc(var(--p)*1%), #e7ebf1 0);display:grid;place-items:center}
+  .gauge .in{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+  .gauge .big{font-size:19px;font-weight:800;line-height:1}.gauge .lbl{font-size:9px;color:var(--soft)}
+  .media{aspect-ratio:16/9;border:1px solid var(--line);border-radius:11px;background:#0f1722;position:relative;display:grid;place-items:center;overflow:hidden}
+  .media svg{width:100%;height:100%}
+  .vidlink{text-decoration:none;color:#dbe6f5;flex-direction:column;gap:7px;cursor:pointer;transition:.15s}
+  .vidlink:hover{background:#15233a}
+  .vidlink .play{width:52px;height:52px;border-radius:50%;background:#e02424;color:#fff;display:grid;place-items:center;font-size:20px;padding-left:3px}
+  .vidlink .vlab{font-size:12.5px;font-weight:600}
+  .tutora{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#f6f8ff;border-radius:999px;padding:6px 13px;font-weight:600;font-size:12.5px;color:var(--blue-d);cursor:pointer}
+  .tutora.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .levelbadge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;color:#fff}
+  .lvl-0{background:#2f8f4e}.lvl-1{background:#1f6feb}.lvl-2{background:#9a5a00}.lvl-3{background:#6b21a8}
+  .daytag{display:inline-block;background:var(--nav);color:#fff;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;margin-right:7px;min-width:34px;text-align:center}
+  .kpi{display:flex;gap:10px;flex-wrap:wrap;margin:.5em 0}
+  .kpi .b{flex:1;min-width:120px;background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-align:center}
+  .kpi .b .v{font-size:21px;font-weight:800}.kpi .b .k{font-size:11px;color:var(--soft)}
+  .bar{height:10px;border-radius:6px;background:#e7ebf1;overflow:hidden;margin:6px 0}
+  .bar>i{display:block;height:100%;background:var(--blue)}
+  .src{font-size:11.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:9px;margin-top:12px}
   .banner{background:#eef4ff;border:1px solid #d3e2ff;border-radius:10px;padding:10px 13px;font-size:13px;color:var(--blue-d);margin-bottom:14px}
+  .small{font-size:11.5px;color:var(--soft)}
+  @media(max-width:700px){.side{width:66px}.brand b,.brand small,.seclabel,.navitem span,.back span{display:none}.navitem{justify-content:center}.wrap,.topbar{padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
-  <!-- ===== BARRA LATERAL ===== -->
   <aside class="side">
     <div class="brand">
-      <div class="logo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0a2540"/><path d="M8 22V11l5 6 5-6v11" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="12" r="2.3" fill="#c9a227"/></svg></div>
+      <div class="logo"><img src="logo.jpg" alt="Minerva"></div>
       <div><b>MINERVA</b><small>Educación Física</small></div>
     </div>
     <button class="back" id="btn-back"><span>←</span> <span>Asignaturas</span></button>
@@ -112,44 +99,40 @@
     <div class="navitem" data-sec="pruebas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Pruebas y baremos</span></div>
     <div class="navitem" data-sec="entreno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10h3M18 10h3M6 12h12"/></svg><span>Entrenamiento</span></div>
     <div class="navitem" data-sec="nutricion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 7 3 7 8s-3 10-7 10-7-5-7-10 3-8 7-8z"/><path d="M12 3v18"/></svg><span>Nutrición</span></div>
-    <div class="navitem" data-sec="simulacros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Simulacros</span></div>
+    <div class="navitem" data-sec="lesiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Prevención de lesiones</span></div>
   </aside>
 
-  <!-- ===== CONTENIDO ===== -->
   <main class="main">
-    <div class="topbar">
-      <div class="crumb">Educación Física · Escala de Suboficiales (ET)</div>
-      <div class="h1" id="pagetitle">Inicio</div>
-    </div>
+    <div class="topbar"><div class="crumb">Educación Física · Escala de Suboficiales (ET)</div><div class="h1" id="pagetitle">Inicio</div></div>
     <div class="wrap">
 
-      <!-- ===== INICIO (Punto de partida) ===== -->
+      <!-- INICIO -->
       <section class="sec on" data-sec="inicio">
-        <div class="banner">Bienvenido al área de <b>Educación Física</b>. Empieza por tu <b>Punto de partida</b>: mete tus marcas del último test de condición física y sabrás dónde estás para las pruebas de acceso.</div>
+        <div class="banner">Esta área es <b>autónoma</b>: hazte tu <b>Punto de partida</b> y la plataforma te arma tu plan de entrenamiento y nutrición a medida. No necesitas a nadie para entrenar ni para comer bien.</div>
         <div class="card">
           <h2>◎ Punto de partida</h2>
-          <p class="lead">Indica tu sexo, edad, vía de acceso y tus marcas. Te digo el apto/no apto, los puntos de baremo y tu nota sobre 10.</p>
-          <div class="ppgrid" style="margin-top:10px">
+          <p class="lead">Mete tus marcas del último test de condición física. Te digo tu apto/no apto, tus puntos de baremo, tu nota /10 y tu <b>nivel</b>, que define tu plan de entrenamiento.</p>
+          <div class="form">
             <div class="field"><label>Sexo</label><select id="f-sexo"><option value="H">Hombre</option><option value="M">Mujer</option></select></div>
             <div class="field"><label>Edad</label><select id="f-edad"><option value="1725">17-25</option><option value="2630">26-30</option><option value="2630">31 o más</option></select></div>
             <div class="field"><label>Vía de acceso</label><select id="f-via"><option value="0">Sin titulación</option><option value="1">Con titulación</option></select></div>
             <div class="field"><label>Flexiones</label><input id="m-pot" inputmode="numeric" placeholder="repeticiones"></div>
-            <div class="field"><label>Plancha</label><input id="m-pla" placeholder="m:ss, p. ej. 2:10"></div>
-            <div class="field"><label>Carrera 2.000 m</label><input id="m-res" placeholder="m:ss, p. ej. 9:40"></div>
-            <div class="field"><label>Agilidad</label><input id="m-agi" placeholder="seg, p. ej. 14,8"></div>
-            <div class="field"><label>Natación 50 m</label><input id="m-nat" placeholder="m:ss, p. ej. 0:59"></div>
+            <div class="field"><label>Plancha (m:ss)</label><input id="m-pla" placeholder="2:10"></div>
+            <div class="field"><label>2.000 m (m:ss)</label><input id="m-res" placeholder="9:40"></div>
+            <div class="field"><label>Agilidad (seg)</label><input id="m-agi" placeholder="14,8"></div>
+            <div class="field"><label>Natación (m:ss)</label><input id="m-nat" placeholder="0:59"></div>
           </div>
-          <div style="margin-top:12px"><button class="btn primary" id="calc">Calcular</button> <button class="btn" id="clear">Borrar</button></div>
-          <div id="res" style="margin-top:12px"></div>
+          <div style="margin-top:13px"><button class="btn primary" id="calc">Calcular mi nivel</button> <button class="btn" id="clear">Borrar</button></div>
+          <div id="res" style="margin-top:14px"></div>
         </div>
       </section>
 
-      <!-- ===== PRUEBAS Y BAREMOS ===== -->
+      <!-- PRUEBAS -->
       <section class="sec" data-sec="pruebas">
         <div class="card">
           <h2>Las pruebas y las marcas de apto</h2>
-          <p>Cinco pruebas, eliminatorias, en este orden. En la oposición se califican solo <b>apto / no apto</b>: basta alcanzar la marca. La marca cambia por sexo y por vía de acceso.</p>
-          <table>
+          <p>Cinco pruebas, eliminatorias, en este orden. En la oposición se califican <b>apto / no apto</b>: basta alcanzar la marca. Cambia por sexo y por vía de acceso.</p>
+          <div style="overflow-x:auto"><table>
             <thead><tr><th class="l" rowspan="2">Prueba</th><th rowspan="2">Sexo</th><th colspan="2">Marca mínima</th></tr><tr><th>Sin tit.</th><th>Con tit.</th></tr></thead>
             <tbody>
               <tr><td class="l" rowspan="2">1. Flexiones</td><td>H</td><td>18</td><td>22</td></tr><tr><td>M</td><td>10</td><td>13</td></tr>
@@ -158,84 +141,71 @@
               <tr><td class="l" rowspan="2">4. Agilidad</td><td>H</td><td>15,0″</td><td>14,6″</td></tr><tr><td>M</td><td>16,7″</td><td>16,3″</td></tr>
               <tr><td class="l" rowspan="2">5. Natación 50 m</td><td>H</td><td>1′00″</td><td>58″</td></tr><tr><td>M</td><td>1′08″</td><td>1′06″</td></tr>
             </tbody>
-          </table>
-          <div class="box warn"><h4>Clave</h4>Flexiones y plancha: la marca es un mínimo (más es mejor). 2.000 m, agilidad y natación: tiempo máximo. Aparte del apto, hay un baremo de 0 a 100 puntos (por edad y sexo) que da una nota /10, como en el TGCF; lo ves en tu Punto de partida.</div>
+          </table></div>
+          <p class="small">Además del apto, la Orden DEF/15/2026 da un baremo de 0 a 100 por edad y sexo (nota /10). Lo ves en tu Punto de partida.</p>
         </div>
         <div id="fichas"></div>
         <div class="card"><p class="src"><b>Fuentes:</b> Orden DEF/15/2026 (BOE-A-2026-1379) y apéndice 7 de la convocatoria de ingreso a suboficiales 2026 (BOE-A-2026-8623). Marcas y baremo verificados con el BOE.</p></div>
       </section>
 
-      <!-- ===== ENTRENAMIENTO ===== -->
+      <!-- ENTRENAMIENTO -->
       <section class="sec" data-sec="entreno">
-        <div class="card">
-          <h2>Plan de entrenamiento</h2>
-          <p class="lead">Plan base de 8 semanas orientado a las cinco pruebas. Combina fuerza (flexiones y plancha), resistencia (2.000 m), velocidad-agilidad y natación. Adáptalo a tu nivel; tu tutor lo ajustará.</p>
-          <div class="box warn"><h4>Antes de empezar</h4>Calienta siempre 10 min (movilidad + carrera suave) y estira al terminar. Si notas dolor articular agudo, para. Progresa poco a poco: mejor constante que intenso y lesionado.</div>
-          <div id="weeks"></div>
-        </div>
-        <div class="card">
-          <h2>📈 Registro de marcas</h2>
-          <p class="lead">Apunta tus marcas cada semana y mira tu progreso hacia el objetivo. Se guarda en este dispositivo.</p>
-          <div class="ppgrid" style="margin-top:10px">
-            <div class="field"><label>Fecha</label><input id="t-fecha" type="date"></div>
-            <div class="field"><label>Flexiones</label><input id="t-pot" inputmode="numeric" placeholder="reps"></div>
-            <div class="field"><label>Plancha (m:ss)</label><input id="t-pla" placeholder="2:10"></div>
-            <div class="field"><label>2.000 m (m:ss)</label><input id="t-res" placeholder="9:40"></div>
-            <div class="field"><label>Agilidad (seg)</label><input id="t-agi" placeholder="14,8"></div>
-            <div class="field"><label>Natación (m:ss)</label><input id="t-nat" placeholder="0:59"></div>
-          </div>
-          <div style="margin-top:10px"><button class="btn primary" id="t-add">Guardar marca</button></div>
-          <div id="t-list" style="margin-top:12px"></div>
-        </div>
+        <div id="entreno-body"></div>
       </section>
 
-      <!-- ===== NUTRICIÓN ===== -->
+      <!-- NUTRICION -->
       <section class="sec" data-sec="nutricion">
         <div class="card">
-          <h2>Nutrición para el opositor</h2>
-          <p class="lead">Comer bien es parte del entrenamiento: te da energía para rendir y te ayuda a recuperar. Ideas generales de alimentación para quien entrena; no sustituye a un dietista-nutricionista.</p>
-          <div class="grid2">
-            <div class="box ok"><h4>Cada día</h4><ul>
-              <li><b>Hidratos</b> en cada comida (arroz, pasta, pan, patata, legumbre, avena): son tu gasolina.</li>
-              <li><b>Proteína</b> en cada comida (huevo, pollo, pescado, legumbre, lácteos) para recuperar músculo.</li>
-              <li><b>Verdura y fruta</b> a diario; grasas buenas (aceite de oliva, frutos secos).</li>
-              <li><b>Agua</b>: bebe a lo largo del día, no solo al entrenar.</li>
-            </ul></div>
-            <div class="box warn"><h4>Con moderación</h4><ul>
-              <li>Ultraprocesados, bollería, fritos y azúcar añadido.</li>
-              <li>Alcohol: empeora el sueño y la recuperación.</li>
-              <li>Probar «suplementos milagro»: casi nunca hacen falta.</li>
-            </ul></div>
+          <h2>Calcula tus necesidades</h2>
+          <p class="lead">Mete tus datos y te calculo las calorías y los macronutrientes que necesitas al día según tu objetivo. Después registra lo que comes y ve cuánto te queda.</p>
+          <div class="form">
+            <div class="field"><label>Sexo</label><select id="n-sexo"><option value="H">Hombre</option><option value="M">Mujer</option></select></div>
+            <div class="field"><label>Edad</label><input id="n-edad" inputmode="numeric" placeholder="años"></div>
+            <div class="field"><label>Peso (kg)</label><input id="n-peso" inputmode="decimal" placeholder="kg"></div>
+            <div class="field"><label>Altura (cm)</label><input id="n-alt" inputmode="numeric" placeholder="cm"></div>
+            <div class="field"><label>Actividad</label><select id="n-act"><option value="1.375">Ligera (entreno 2-3 d)</option><option value="1.55" selected>Moderada (4-5 d)</option><option value="1.725">Alta (6-7 d)</option></select></div>
+            <div class="field"><label>Objetivo</label><select id="n-obj"><option value="0">Mantener</option><option value="-1">Perder grasa</option><option value="1">Ganar músculo</option></select></div>
           </div>
-          <h3>Alrededor del entrenamiento</h3>
-          <ul>
-            <li><b>Antes (1-3 h):</b> comida con hidratos y algo de proteína, baja en grasa y fibra para no ir pesado (p. ej. arroz con pollo, o tostadas con pavo y fruta).</li>
-            <li><b>Después (dentro de 1-2 h):</b> hidratos + proteína para recuperar (p. ej. yogur con fruta y avena, o un plato de legumbre).</li>
-            <li><b>Hidratación:</b> bebe antes, durante (si es largo) y después; en días de calor, un poco de sal con el agua.</li>
-          </ul>
-          <h3>El día de las pruebas</h3>
-          <ul>
-            <li>Desayuna lo de siempre (nada nuevo ese día), con hidratos y poca grasa, 2-3 h antes.</li>
-            <li>Llega hidratado; lleva agua y algo ligero (fruta, barrita) por si hay esperas entre pruebas.</li>
-            <li>Duerme bien las noches previas: el descanso rinde más que cualquier «truco» de última hora.</li>
-          </ul>
-          <div class="box warn"><h4>Descanso y recuperación</h4>Duerme 7-9 h. El músculo se construye descansando, no solo entrenando. Alterna días duros y suaves y respeta al menos un día de descanso semanal.</div>
+          <div style="margin-top:13px"><button class="btn primary" id="n-calc">Calcular mi plan</button></div>
+          <div id="n-res" style="margin-top:14px"></div>
         </div>
+        <div class="card" id="food-card" style="display:none">
+          <h2>🍽️ Lo que como hoy</h2>
+          <p class="lead">Añade cada alimento con sus calorías (mira la etiqueta o usa una referencia). Verás cuánto te queda para tu objetivo.</p>
+          <div class="form" style="grid-template-columns:2fr 1fr 1fr auto;align-items:end">
+            <div class="field"><label>Alimento</label><input id="fd-n" placeholder="p. ej. arroz con pollo"></div>
+            <div class="field"><label>Gramos</label><input id="fd-g" inputmode="numeric" placeholder="g (opcional)"></div>
+            <div class="field"><label>Calorías</label><input id="fd-k" inputmode="numeric" placeholder="kcal"></div>
+            <div class="field"><label>&nbsp;</label><button class="btn primary" id="fd-add">Añadir</button></div>
+          </div>
+          <div id="food-sum" style="margin-top:12px"></div>
+          <div id="food-list" style="margin-top:10px"></div>
+        </div>
+        <div class="card"><p class="src">Cálculo orientativo (fórmula de Mifflin-St Jeor). No sustituye a un dietista-nutricionista. Para perder grasa se aplica un déficit moderado; evita déficits agresivos.</p></div>
       </section>
 
-      <!-- ===== SIMULACROS ===== -->
-      <section class="sec" data-sec="simulacros">
+      <!-- PREVENCION -->
+      <section class="sec" data-sec="lesiones">
         <div class="card">
-          <h2>Simulacros</h2>
-          <p class="lead">Haz una prueba completa cada 2-3 semanas, en el orden oficial, para medir tu evolución en condiciones reales. Anota el resultado en tu <b>Registro de marcas</b> y compáralo con el baremo en tu <b>Punto de partida</b>.</p>
-          <ol>
-            <li><b>Flexiones</b> (2 min) · descanso.</li>
-            <li><b>Plancha</b> (máximo tiempo) · descanso.</li>
-            <li><b>2.000 m</b> lisos.</li>
-            <li><b>Circuito de agilidad</b>.</li>
-            <li><b>Natación 50 m</b>.</li>
-          </ol>
-          <div class="box ok"><h4>Objetivo de cada simulacro</h4>Pasar de «no apto» a «apto» en las pruebas que te falten, y subir puntos de baremo en las que ya apruebas. Si una prueba se te atraganta, dedícale una sesión extra esa semana.</div>
+          <h2>Prevención de lesiones</h2>
+          <p class="lead">Entrenar fuerte sin lesionarte es lo que te lleva a las pruebas en forma. Tres reglas: calienta siempre, progresa poco a poco (no subas más de ~10% por semana) y respeta el descanso.</p>
+          <h3>Calentamiento (10 min, antes de cada sesión)</h3>
+          <ul>
+            <li>5 min de carrera muy suave o saltar a la comba.</li>
+            <li>Movilidad articular: tobillos, caderas, hombros, cuello.</li>
+            <li>Activación: 10 sentadillas, 10 zancadas, 10 flexiones suaves, 20″ de plancha.</li>
+            <li>2-3 progresiones de carrera si toca correr o circuito.</li>
+          </ul>
+          <h3>Por prueba: qué cuidar</h3>
+          <div class="grid2">
+            <div class="box"><h4 style="color:var(--blue-d)">Flexiones y plancha</h4><ul><li><b>Zonas:</b> hombro, muñeca, lumbar.</li><li>Técnica: cuerpo recto, no hundir la cadera.</li><li>Fortalece hombro (rotadores) y core.</li></ul></div>
+            <div class="box"><h4 style="color:var(--blue-d)">Carrera 2.000 m</h4><ul><li><b>Zonas:</b> periostitis tibial, rodilla, tendón de Aquiles.</li><li>Calzado en buen estado; evita superficies muy duras.</li><li>Sube volumen poco a poco; fortalece gemelo y glúteo.</li></ul></div>
+            <div class="box"><h4 style="color:var(--blue-d)">Agilidad</h4><ul><li><b>Zonas:</b> tobillo y rodilla (cambios de dirección).</li><li>Propiocepción (equilibrio a una pierna).</li><li>Nunca a máxima intensidad en frío.</li></ul></div>
+            <div class="box"><h4 style="color:var(--blue-d)">Natación</h4><ul><li><b>Zonas:</b> hombro.</li><li>Técnica antes que volumen; no fuerces el rango.</li><li>Moviliza el hombro antes de nadar fuerte.</li></ul></div>
+          </div>
+          <div class="box warn"><h4>Señales de alarma: para y consulta</h4>Dolor agudo que no cede, hinchazón, inestabilidad de una articulación, dolor que empeora con el reposo o que te hace cojear. Mejor perder unos días que un mes.</div>
+          <h3>Recuperación</h3>
+          <ul><li>Duerme 7-9 h: es cuando el cuerpo se adapta y se repara.</li><li>Alterna días duros y suaves; al menos un día de descanso semanal.</li><li>Estira suave e hidrátate al terminar.</li></ul>
         </div>
       </section>
 
@@ -243,186 +213,222 @@
   </main>
 
 <script>
-/* ============ Datos: marcas de apto (apéndice 7) y baremo (Anexo II), verificados con el BOE ============ */
-const MIN={
-  pot:{H:[18,22],M:[10,13],dir:'min',unit:'reps',name:'Flexiones'},
-  pla:{H:[44,52],M:[44,52],dir:'min',unit:'seg',name:'Plancha'},
-  res:{H:[610,576],M:[674,642],dir:'max',unit:'mmss',name:'2.000 m'},
-  agi:{H:[15.0,14.6],M:[16.7,16.3],dir:'max',unit:'dec',name:'Agilidad'},
-  nat:{H:[60,58],M:[68,66],dir:'max',unit:'mmss',name:'Natación'}
-};
+/* ===== Baremo y marcas (verificado con el BOE) ===== */
+const MIN={pot:{H:[18,22],M:[10,13],dir:'min',unit:'reps',name:'Flexiones'},pla:{H:[44,52],M:[44,52],dir:'min',unit:'seg',name:'Plancha'},res:{H:[610,576],M:[674,642],dir:'max',unit:'mmss',name:'2.000 m'},agi:{H:[15.0,14.6],M:[16.7,16.3],dir:'max',unit:'dec',name:'Agilidad'},nat:{H:[60,58],M:[68,66],dir:'max',unit:'mmss',name:'Natación'}};
 const BARSTR={
  pot:"73,100,100,100,100;72,100,100,100,100;71,99,100,100,100;70,98,99,100,100;69,97,98,100,100;68,96,97,100,100;67,95,96,100,100;66,94,95,100,100;65,93,94,99,100;64,92,93,98,99;63,91,92,97,98;62,90,91,96,97;61,89,90,95,96;60,88,89,94,95;59,87,88,93,94;58,86,87,92,93;57,85,86,91,92;56,84,85,90,91;55,83,84,89,90;54,82,83,88,89;53,81,82,87,88;52,80,81,86,87;51,79,80,85,86;50,78,79,84,85;49,77,78,83,84;48,76,77,82,83;47,75,76,81,82;46,74,75,80,81;45,72,74,79,80;44,70,72,78,79;43,68,70,77,78;42,66,68,76,77;41,64,66,75,76;40,62,64,74,75;39,60,62,72,74;38,58,60,70,72;37,56,58,68,70;36,54,56,66,68;35,52,54,64,66;34,50,52,62,64;33,48,50,60,62;32,46,48,58,60;31,44,46,56,58;30,42,44,54,56;29,40,42,52,54;28,38,40,50,52;27,36,38,48,50;26,34,36,46,48;25,32,34,44,46;24,30,32,42,44;23,29,30,40,42;22,28,29,38,40;21,27,28,36,38;20,26,27,34,36;19,25,26,32,34;18,24,25,30,32;17,23,24,29,30;16,22,23,28,29;15,21,22,27,28;14,20,21,26,27;13,18,20,25,26;12,16,18,24,25;11,14,16,23,24;10,12,14,22,23;9,10,12,21,22;8,9,10,20,21;7,8,9,18,20;6,7,8,16,18;5,6,6,14,16;4,5,5,12,14;3,4,4,10,12;2,3,3,6,10;1,2,2,3,6;0,1,1,0,0",
- pla:"5:15,100,100,100,100;5:10,99,100,99,100;5:05,98,99,98,99;5:00,97,98,97,98;4:55,95,97,95,97;4:50,94,95,94,95;4:45,93,94,93,94;4:40,91,93,91,93;4:35,90,91,90,91;4:30,89,90,89,90;4:25,88,89,88,89;4:20,86,88,86,88;4:15,85,86,85,86;4:10,84,85,84,85;4:05,82,84,82,84;4:00,81,82,81,82;3:55,80,81,80,81;3:50,78,80,78,80;3:45,77,78,77,78;3:40,76,77,76,77;3:35,74,76,74,76;3:30,73,74,73,74;3:25,72,73,72,73;3:20,70,72,70,72;3:15,69,70,69,70;3:10,68,69,68,69;3:05,66,68,66,68;3:00,65,66,65,66;2:55,64,65,64,65;2:50,62,64,62,64;2:45,61,62,61,62;2:40,60,61,60,61;2:35,58,60,58,60;2:30,57,58,57,58;2:25,56,57,56,57;2:20,54,56,54,56;2:15,53,54,53,54;2:10,52,53,52,53;2:05,50,52,50,52;2:00,49,50,49,50;1:55,48,49,48,49;1:50,47,48,47,48;1:45,45,47,45,47;1:40,44,45,44,45;1:35,43,44,43,44;1:30,41,43,41,43;1:25,40,41,40,41;1:22,39,40,39,40;1:19,37,39,37,39;1:16,36,37,36,37;1:13,35,36,35,36;1:10,33,35,33,35;1:07,32,33,32,33;1:04,31,32,31,32;1:01,30,31,30,31;0:58,28,30,28,30;0:55,27,28,27,28;0:52,25,27,25,27;0:49,24,25,24,25;0:46,23,24,23,24;0:43,21,23,21,23;0:40,20,21,20,21;0:36,19,20,19,20;0:35,18,19,18,19;0:34,17,18,17,18;0:33,16,17,16,17;0:32,15,16,15,16;0:31,14,15,14,15;0:30,13,14,13,14;0:29,12,13,12,13;0:28,11,12,11,12;0:27,10,11,10,11;0:26,9,10,9,10;0:25,8,9,8,9;0:24,7,8,7,8;0:23,6,7,6,7;0:22,5,6,5,6;0:21,4,5,4,5;0:20,3,4,3,4;0:19,2,3,2,3;0:18,1,2,1,2;0:17,0,1,0,1;0:16,0,0,0,0;0:15,0,0,0,0",
- res:"06:26,100,100,100,100;06:34,98,100,100,100;06:42,96,98,100,100;06:50,94,96,100,100;06:58,92,94,100,100;07:06,90,92,100,100;07:14,88,90,100,100;07:22,86,88,98,100;07:30,84,86,96,98;07:38,82,84,94,96;07:46,80,82,92,94;07:54,78,80,90,92;08:02,76,78,88,90;08:10,74,76,86,88;08:18,72,74,84,86;08:26,70,72,82,84;08:34,68,70,80,82;08:42,66,68,78,80;08:50,64,66,76,78;08:56,62,64,74,76;09:06,60,62,72,74;09:14,58,60,70,72;09:22,56,58,68,70;09:30,54,56,66,68;09:36,52,54,64,66;09:46,50,52,62,64;09:54,48,50,60,62;10:02,46,48,58,60;10:10,44,46,56,58;10:18,42,44,54,56;10:26,40,42,52,54;10:34,38,40,50,52;10:42,36,38,48,50;10:50,34,36,46,48;10:56,32,34,44,46;11:06,30,32,42,44;11:14,28,30,40,42;11:22,26,28,38,40;11:30,24,26,36,38;11:38,22,24,34,36;11:46,20,22,32,34;11:54,19,20,30,32;12:02,18,19,28,30;12:10,17,18,26,28;12:18,16,17,24,26;12:26,15,16,22,24;12:34,14,15,20,22;12:42,13,14,19,20;12:50,12,13,18,19;12:58,11,12,17,18;13:06,10,11,16,17;13:14,9,10,15,16;13:22,8,9,14,15;13:30,7,8,13,14;13:38,6,7,12,13;13:46,5,6,11,12;13:54,4,5,10,11;14:02,3,4,9,10;14:10,2,3,8,9;14:18,1,2,7,8;14:26,0,1,6,7;14:34,0,0,5,6;14:42,0,0,4,5;14:50,0,0,3,4;14:58,0,0,2,3;15:06,0,0,1,2;15:14,0,0,0,1",
- agi:"11.6,100,100,100,100;11.7,100,100,100,100;11.8,100,100,100,100;11.9,99,100,100,100;12.0,97,100,100,100;12.1,95,99,100,100;12.2,93,97,100,100;12.3,91,95,100,100;12.4,89,93,100,100;12.5,86,91,100,100;12.6,83,89,100,100;12.7,80,86,100,100;12.8,77,83,98,100;12.9,74,80,96,100;13.0,72,77,94,98;13.1,71,74,92,96;13.2,68,72,90,94;13.3,65,71,88,92;13.4,62,68,86,90;13.5,59,65,84,88;13.6,56,62,82,86;13.7,53,59,80,84;13.8,50,56,78,82;13.9,48,53,76,80;14.0,46,50,74,78;14.1,43,48,72,76;14.2,40,46,70,74;14.3,38,43,68,72;14.4,36,40,66,70;14.5,34,38,64,68;14.6,32,36,62,66;14.7,30,34,60,64;14.8,28,32,58,62;14.9,26,30,56,60;15.0,24,28,54,58;15.1,22,26,52,56;15.2,20,24,50,54;15.3,19,22,48,52;15.4,18,20,46,50;15.5,17,19,44,48;15.6,16,18,42,46;15.7,15,17,40,44;15.8,14,16,38,42;15.9,13,15,36,40;16.0,12,14,34,38;16.1,11,13,32,36;16.2,10,12,30,34;16.3,9,11,28,32;16.4,8,10,26,30;16.5,7,9,24,28;16.6,6,8,22,26;16.7,5,7,20,24;16.8,4,6,19,22;16.9,3,5,18,20;17.0,2,4,17,19;17.1,1,3,16,18;17.2,0,2,15,17;17.3,0,1,14,16;17.4,0,0,13,15;17.5,0,0,12,14;17.6,0,0,11,13;17.7,0,0,10,12;17.8,0,0,9,11;17.9,0,0,8,10;18.0,0,0,7,9;18.1,0,0,6,8;18.2,0,0,5,7;18.3,0,0,4,6;18.4,0,0,3,5;18.5,0,0,2,4;18.6,0,0,1,3;18.7,0,0,0,2;18.8,0,0,0,1;18.9,0,0,0,0;19.0,0,0,0,0"
+ pla:"5:15,100,100,100,100;5:00,97,98,97,98;4:30,89,90,89,90;4:00,81,82,81,82;3:30,73,74,73,74;3:00,65,66,65,66;2:30,57,58,57,58;2:05,50,52,50,52;2:00,49,50,49,50;1:45,45,47,45,47;1:30,41,43,41,43;1:16,36,37,36,37;1:01,30,31,30,31;0:52,25,27,25,27;0:46,23,24,23,24;0:40,20,21,20,21;0:30,13,14,13,14;0:20,3,4,3,4;0:17,0,1,0,1;0:15,0,0,0,0",
+ res:"06:26,100,100,100,100;07:30,84,86,96,98;08:26,70,72,82,84;09:06,60,62,72,74;09:36,52,54,64,66;10:02,46,48,58,60;10:10,44,46,56,58;10:42,36,38,48,50;11:14,28,30,40,42;11:46,20,22,32,34;12:34,14,15,20,22;13:30,7,8,13,14;14:26,0,1,6,7;15:14,0,0,0,1",
+ agi:"11.6,100,100,100,100;12.0,97,100,100,100;12.8,77,83,98,100;13.5,59,65,84,88;14.0,46,50,74,78;14.6,32,36,62,66;15.0,24,28,54,58;15.6,16,18,42,46;16.3,9,11,28,32;16.7,5,7,20,24;17.5,0,0,12,14;18.5,0,0,2,4;19.0,0,0,0,0"
 };
 function toSec(s){const p=s.split(':');return +p[0]*60+ +p[1];}
-function markNum(s,unit){if(unit==='reps')return parseInt(s,10);if(unit==='dec')return parseFloat(s);if(unit==='seg')return s.includes(':')?toSec(s):parseFloat(s);return toSec(s);}
-const BAR={};
-for(const k in BARSTR){const u=MIN[k].unit;BAR[k]={dir:MIN[k].dir,rows:BARSTR[k].split(';').map(r=>{const a=r.split(',');return{v:markNum(a[0],u),p:[+a[1],+a[2],+a[3],+a[4]]};})};}
+function markNum(s,u){if(u==='reps')return parseInt(s,10);if(u==='dec')return parseFloat(s);if(u==='seg')return s.includes(':')?toSec(s):parseFloat(s);return toSec(s);}
+const BAR={};for(const k in BARSTR){const u=MIN[k].unit;BAR[k]={dir:MIN[k].dir,rows:BARSTR[k].split(';').map(r=>{const a=r.split(',');return{v:markNum(a[0],u),p:[+a[1],+a[2],+a[3],+a[4]]};})};}
 function baremoPts(k,val,sexo,band){const b=BAR[k];if(!b)return null;const col=(sexo==='H'?0:2)+(band==='2630'?1:0);let best=null;for(const r of b.rows){if(b.dir==='max'){if(val<=r.v&&(!best||r.v<best.v))best=r;}else{if(val>=r.v&&(!best||r.v>best.v))best=r;}}return best?best.p[col]:0;}
-function fmt(v,unit){if(v==null||isNaN(v))return '—';if(unit==='reps')return v+' rep';if(unit==='dec')return v.toFixed(1).replace('.',',')+'″';if(unit==='seg')return v<60?v+'″':Math.floor(v/60)+'′'+String(Math.round(v%60)).padStart(2,'0')+'″';return Math.floor(v/60)+'′'+String(Math.round(v%60)).padStart(2,'0')+'″';}
-function parseIn(str,unit){if(!str)return null;str=str.trim().replace(',','.').replace(/[″"'′]/g,':');if(unit==='reps')return parseInt(str,10);if(unit==='dec')return parseFloat(str);str=str.replace(/:+$/,'');if(str.includes(':')){const p=str.split(':').map(Number);return p[0]*60+(p[1]||0);}return parseFloat(str);}
+function fmt(v,u){if(v==null||isNaN(v))return '—';if(u==='reps')return v+' rep';if(u==='dec')return v.toFixed(1).replace('.',',')+'″';if(u==='seg')return v<60?v+'″':Math.floor(v/60)+'′'+String(Math.round(v%60)).padStart(2,'0')+'″';return Math.floor(v/60)+'′'+String(Math.round(v%60)).padStart(2,'0')+'″';}
+function parseIn(s,u){if(!s)return null;s=s.trim().replace(',','.').replace(/[″"'′]/g,':');if(u==='reps')return parseInt(s,10);if(u==='dec')return parseFloat(s);s=s.replace(/:+$/,'');if(s.includes(':')){const p=s.split(':').map(Number);return p[0]*60+(p[1]||0);}return parseFloat(s);}
+function mmss(sec){sec=Math.round(sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+const g=id=>document.getElementById(id);
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}}
 
-/* ============ Punto de partida ============ */
+/* ===== Punto de partida + nivel ===== */
 const IN={pot:'m-pot',pla:'m-pla',res:'m-res',agi:'m-agi',nat:'m-nat'};
-function calc(){
-  const sexo=g('f-sexo').value, via=+g('f-via').value, band=g('f-edad').value;
-  let rows='',allOk=true,any=false,ptsum=0,ptn=0;
-  for(const k in MIN){const d=MIN[k],raw=g(IN[k]).value,v=parseIn(raw,d.unit),obj=d[sexo][via];let estado,pts='—';
-    if(v==null||isNaN(v)){estado='<span style="color:#9aa3ad">sin dato</span>';allOk=false;}
-    else{any=true;const ok=d.dir==='min'?v>=obj:v<=obj;if(!ok)allOk=false;
-      let gap;if(d.dir==='min'){gap=ok?('+'+(v-obj)+(d.unit==='reps'?' rep':'″')):('faltan '+(obj-v)+(d.unit==='reps'?' rep':'″'));}
-      else{const diff=Math.abs(obj-v);gap=(ok?'sobran ':'te pasas ')+fmt(diff,d.unit==='dec'?'dec':'seg');}
-      estado=(ok?'<span class="tag-ok">APTO</span>':'<span class="tag-no">NO</span>')+' <span style="color:#9aa3ad;font-size:12px">· '+gap+'</span>';
-      if(BAR[k]){const p=baremoPts(k,v,sexo,band);pts='<span class="ptbadge">'+p+'</span>';ptsum+=p;ptn++;}}
-    rows+='<tr><td class="l">'+d.name+'</td><td>'+(d.dir==='min'?'≥ ':'≤ ')+fmt(obj,d.unit)+'</td><td>'+(v!=null&&!isNaN(v)?fmt(v,d.unit):'—')+'</td><td>'+estado+'</td><td>'+pts+'</td></tr>';
-  }
-  const nota=ptn===4?(ptsum/4/10):null;
-  g('res').innerHTML='<table><thead><tr><th class="l">Prueba</th><th>Objetivo</th><th>Tu marca</th><th>Oposición</th><th>Pts</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"><div class="gauge" style="--p:'+(nota!=null?nota*10:0)+'"><div class="in"><div><div class="big">'+(nota!=null?nota.toFixed(2).replace('.',','):'—')+'</div><div class="lbl">NOTA /10</div></div></div></div>'+
-    '<div style="flex:1;min-width:200px">'+(any?'<div class="overall '+(allOk?'ok':'no')+'">'+(allOk?'✓ Apto en todas las pruebas con datos.':'Aún no apto en todas: céntrate donde te falta.')+'</div>':'<div class="banner">Mete al menos una marca.</div>')+'<p style="font-size:12px;color:#5a6b82">El apto/no apto es lo que cuenta en la oposición. La nota /10 (baremo del Anexo II) es tu medidor de progreso; necesita las 4 pruebas con baremo.</p></div></div>';
+const LVL=['Principiante','Medio','Avanzado','Experto'];
+function nivelDe(marks,sexo,via,band){
+  let apt=0,tot=0,pts=[],weak=[];
+  for(const k in MIN){const d=MIN[k],v=marks[k];if(v==null||isNaN(v))continue;tot++;const ok=d.dir==='min'?v>=d[sexo][via]:v<=d[sexo][via];if(ok)apt++;let p=BAR[k]?baremoPts(k,v,sexo,band):null;if(p!=null){pts.push(p);}weak.push({k,ok,p:p==null?50:p});}
+  if(!tot)return null;
+  const avg=pts.length?pts.reduce((a,b)=>a+b,0)/pts.length:0;
+  const noApt=tot-apt;
+  let lvl;
+  if(noApt>=2||avg<18)lvl=0; else if(avg<40)lvl=1; else if(avg<65)lvl=2; else lvl=3;
+  weak.sort((a,b)=>a.p-b.p);
+  return {lvl,avg:Math.round(avg),apt,tot,weak:weak.slice(0,2).map(w=>MIN[w.k].name)};
 }
-function g(id){return document.getElementById(id);}
+function calc(){
+  const sexo=g('f-sexo').value,via=+g('f-via').value,band=g('f-edad').value;
+  const marks={};let rows='',allOk=true,any=false,ptsum=0,ptn=0;
+  for(const k in MIN){const d=MIN[k],v=parseIn(g(IN[k]).value,d.unit);marks[k]=v;let estado,pts='—';
+    if(v==null||isNaN(v)){estado='<span class="small">sin dato</span>';allOk=false;}
+    else{any=true;const ok=d.dir==='min'?v>=d[sexo][via]:v<=d[sexo][via];if(!ok)allOk=false;
+      let gap;if(d.dir==='min')gap=ok?('+'+(v-d[sexo][via])+(d.unit==='reps'?' rep':'″')):('faltan '+(d[sexo][via]-v)+(d.unit==='reps'?' rep':'″'));
+      else{const diff=Math.abs(d[sexo][via]-v);gap=(ok?'sobran ':'te pasas ')+fmt(diff,d.unit==='dec'?'dec':'seg');}
+      estado=(ok?'<span class="tag-ok">APTO</span>':'<span class="tag-no">NO</span>')+' <span class="small">· '+gap+'</span>';
+      if(BAR[k]){const p=baremoPts(k,v,sexo,band);pts='<span class="ptbadge">'+p+'</span>';ptsum+=p;ptn++;}}
+    rows+='<tr><td class="l">'+d.name+'</td><td>'+(d.dir==='min'?'≥ ':'≤ ')+fmt(d[sexo][via],d.unit)+'</td><td>'+(v!=null&&!isNaN(v)?fmt(v,d.unit):'—')+'</td><td>'+estado+'</td><td>'+pts+'</td></tr>';}
+  const nota=ptn===4?(ptsum/4/10):null;
+  const nv=nivelDe(marks,sexo,via,band);
+  if(any){store('ef_pp',{marks,sexo,via,band,nv});}
+  let nivelHtml='';
+  if(nv){nivelHtml='<div class="box ok" style="margin-top:12px"><h4>Tu nivel de partida</h4><span class="levelbadge lvl-'+nv.lvl+'">'+LVL[nv.lvl]+'</span> <span class="small">· media de baremo '+nv.avg+'/100 · apto en '+nv.apt+'/'+nv.tot+' pruebas</span><p style="margin:.4em 0 0">A mejorar primero: <b>'+nv.weak.join(' y ')+'</b>. Tienes tu plan a medida en <b>Entrenamiento</b>.</p></div>';}
+  g('res').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th class="l">Prueba</th><th>Objetivo</th><th>Tu marca</th><th>Oposición</th><th>Pts</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"><div class="gauge" style="--p:'+(nota!=null?nota*10:0)+'"><div class="in"><div><div class="big">'+(nota!=null?nota.toFixed(2).replace('.',','):'—')+'</div><div class="lbl">NOTA /10</div></div></div></div><div style="flex:1;min-width:200px">'+(any?'<div class="overall '+(allOk?'ok':'no')+'">'+(allOk?'✓ Apto en todas las pruebas con datos.':'Aún no apto en todas: céntrate donde te falta.')+'</div>':'<div class="banner">Mete al menos una marca.</div>')+'<p class="small">El apto/no apto es lo que cuenta en la oposición. La nota /10 es tu medidor de progreso.</p></div></div>'+nivelHtml;
+  if(document.querySelector('.sec[data-sec=entreno]').classList.contains('on'))pintarEntreno();
+}
 
-/* ============ Fichas de las pruebas (con dibujo + tutora virtual) ============ */
-const BR='#1f6feb',INK='#15233a',SOFT='#9aa3ad';
-const gr='<line x1="10" y1="132" x2="310" y2="132" stroke="#c7ccd3" stroke-width="2"/>';
-const SVGS={
- pot:'<svg viewBox="0 0 320 160">'+gr+'<line x1="92" y1="104" x2="262" y2="120" stroke="'+SOFT+'" stroke-width="1.5" stroke-dasharray="5 5"/><rect x="70" y="120" width="26" height="10" rx="2" fill="#f0dcae" stroke="#d9b85f"/><text x="83" y="150" font-size="9" fill="'+INK+'" text-anchor="middle" font-family="Inter">10 cm</text><path d="M100 103 L180 110 L262 120" fill="none" stroke="'+BR+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="110" r="10" fill="'+BR+'"/><path d="M104 104 L100 124 L112 130" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M262 120 l12 6" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><text x="200" y="100" font-size="10" fill="'+SOFT+'" text-anchor="middle" font-family="Inter">cuerpo recto</text></svg>',
- pla:'<svg viewBox="0 0 320 160">'+gr+'<line x1="104" y1="100" x2="268" y2="120" stroke="'+SOFT+'" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M110 100 L185 110 L268 120" fill="none" stroke="'+BR+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="99" cy="101" r="10" fill="'+BR+'"/><path d="M110 100 L110 128 L80 128" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 120 l12 6" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><text x="120" y="150" font-size="9" fill="'+INK+'" text-anchor="middle" font-family="Inter">codo bajo hombro</text></svg>',
- res:'<svg viewBox="0 0 320 160">'+gr+'<circle cx="150" cy="40" r="11" fill="'+BR+'"/><path d="M150 51 L146 86" stroke="'+BR+'" stroke-width="9" stroke-linecap="round"/><path d="M148 60 L130 54" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><path d="M148 60 L168 68" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><path d="M146 86 L128 118" stroke="'+INK+'" stroke-width="6" stroke-linecap="round"/><path d="M146 86 L172 112 L170 126" fill="none" stroke="'+INK+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="250" y1="60" x2="250" y2="132" stroke="'+SOFT+'" stroke-width="2"/><path d="M250 60 h22 v12 h-22 z" fill="'+BR+'"/><text x="150" y="150" font-size="10" fill="'+SOFT+'" text-anchor="middle" font-family="Inter">2.000 m</text></svg>',
- agi:'<svg viewBox="0 0 320 170"><line x1="40" y1="55" x2="280" y2="55" stroke="#c7ccd3" stroke-width="1.5"/><line x1="40" y1="115" x2="280" y2="115" stroke="#c7ccd3" stroke-width="1.5"/><circle cx="40" cy="85" r="7" fill="'+INK+'"/><text x="40" y="150" font-size="10" fill="'+INK+'" text-anchor="middle" font-family="Inter">P1</text><circle cx="280" cy="85" r="7" fill="'+BR+'"/><text x="280" y="150" font-size="10" fill="'+INK+'" text-anchor="middle" font-family="Inter">P2 · pelota</text><path d="M80 48 l6 10 h-12 z" fill="#e06d1a"/><path d="M140 48 l6 10 h-12 z" fill="#e06d1a"/><path d="M200 48 l6 10 h-12 z" fill="#e06d1a"/><path d="M260 48 l6 10 h-12 z" fill="#e06d1a"/><path d="M110 108 l6 10 h-12 z" fill="#e06d1a"/><path d="M170 108 l6 10 h-12 z" fill="#e06d1a"/><path d="M230 108 l6 10 h-12 z" fill="#e06d1a"/><path d="M40 85 L80 55 L110 115 L140 55 L170 115 L200 55 L230 115 L260 55 L280 85" fill="none" stroke="'+BR+'" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M280 92 L40 92" fill="none" stroke="'+INK+'" stroke-width="2.4"/><text x="160" y="168" font-size="10" fill="'+SOFT+'" text-anchor="middle" font-family="Inter">16 m · ida eslalon / vuelta recta</text></svg>',
- nat:'<svg viewBox="0 0 320 160"><path d="M10 95 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#7fb4ef" stroke-width="2"/><rect x="10" y="96" width="300" height="40" fill="#eaf3fe"/><circle cx="150" cy="92" r="10" fill="'+BR+'"/><path d="M158 94 L205 100" stroke="'+BR+'" stroke-width="9" stroke-linecap="round"/><path d="M150 90 L132 70" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><path d="M175 96 L190 108" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><path d="M205 100 L228 96" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><text x="160" y="150" font-size="10" fill="'+SOFT+'" text-anchor="middle" font-family="Inter">50 m estilo libre</text></svg>'
-};
+/* ===== Fichas de pruebas ===== */
 const FICHAS=[
- {k:'pot',n:'1 · Flexo-extensiones de brazos',cual:'Fuerza-resistencia · tren superior',cap:'Posición de «tierra»: cuerpo recto; barbilla a la almohadilla de 10 cm.',
+ {k:'pot',n:'1 · Flexo-extensiones de brazos',cual:'Fuerza-resistencia · tren superior',
   eje:'En posición de «tierra», manos bajo los hombros, haces todas las repeticiones posibles en 2 minutos. Cuenta una al tocar con la barbilla la almohadilla de 10 cm y subir con los brazos extendidos del todo.',
   ok:['Cabeza, espalda, glúteos y piernas alineados; piernas juntas.','Bajada y subida simultáneas con los dos brazos.','Extensión completa al subir.'],
   no:['Apoyar algo que no sean pies y manos.','Repetición no simultánea o incompleta.','Un 2.º descanso termina la prueba.']},
- {k:'pla',n:'2 · Plancha isométrica',cual:'Fuerza-resistencia · core',cap:'Antebrazos apoyados, codos bajo los hombros, cuerpo recto.',
+ {k:'pla',n:'2 · Plancha isométrica',cual:'Fuerza-resistencia · core',
   eje:'Apoyas antebrazos y puntas de los pies, codos bajo los hombros, tronco en prolongación. Aguantas el mayor tiempo posible sin perder la alineación.',
   ok:['Codos bajo los hombros.','Cadera ni alta ni caída.','Piernas extendidas y juntas.'],
   no:['Apoyar rodillas, muslos, cadera o abdomen.','Romper la línea: 1ª aviso; 2ª, concluida.']},
- {k:'res',n:'3 · Carrera de 2.000 m',cual:'Resistencia aeróbica',cap:'Salida «en pie». Circuito llano y firme.',
-  eje:'Salida desde «en pie» tras las voces de «A SUS PUESTOS» y «YA». El tiempo se anota al cruzar meta. Desde 2026 son 2.000 m: trabaja el fondo desde el principio.',
+ {k:'res',n:'3 · Carrera de 2.000 m',cual:'Resistencia aeróbica',
+  eje:'Salida desde «en pie» tras las voces de «A SUS PUESTOS» y «YA». El tiempo se anota al cruzar meta. Desde 2026 son 2.000 m.',
   ok:['Dosifica: sal controlado y aprieta al final.','Ritmo sostenible toda la prueba.'],
   no:['Salir a tope y «morir» a mitad.']},
- {k:'agi',n:'4 · Circuito de agilidad-velocidad',cual:'Velocidad · agilidad',cap:'Ida en eslalon por 7 conos hasta la pelota (P2) y vuelta a tope.',
+ {k:'agi',n:'4 · Circuito de agilidad-velocidad',cual:'Velocidad · agilidad',diagrama:true,
   eje:'Dos puntos a 16 m, 7 conos en zigzag y una pelota en P2. Sales sentado, de espaldas; a «YA», ida en eslalon hasta coger la pelota y vuelta a máxima velocidad.',
   ok:['Empieza por el cono más próximo, por su exterior.','Deja la pelota en su sitio al acabar.'],
   no:['Derribar un cono o caer la pelota: se repite.','Equivocarse de recorrido.','Más de una salida falsa.']},
- {k:'nat',n:'5 · Soltura acuática · 50 m',cual:'Natación · estilo libre',cap:'50 m continuos, cualquier estilo.',
+ {k:'nat',n:'5 · Soltura acuática · 50 m',cual:'Natación · estilo libre',
   eje:'Nadas 50 m continuos en piscina de al menos 25 m, estilo libre. Sales del bordillo o del agua y terminas al tocar la pared. Un intento (una salida nula permitida).',
   ok:['Ritmo cómodo y respiración regular.','Toca la pared al terminar.'],
   no:['Detenerte, agarrarte a la corchera o tocar fondo.']}
 ];
-const SCRIPT={
- pot:'Flexo-extensiones de brazos. Colócate en posición de tierra, manos bajo los hombros y cuerpo recto de la cabeza a los talones. Baja hasta tocar con la barbilla la almohadilla de diez centímetros y sube extendiendo del todo los brazos. Haz todas las que puedas en dos minutos. No cuentan si apoyas algo que no sean manos y pies, si no bajas y subes a la vez, o si no extiendes del todo. Solo un descanso; al segundo, termina la prueba.',
- pla:'Plancha isométrica. Apoya antebrazos y puntas de los pies, codos bajo los hombros y cuerpo recto, sin que la cadera suba ni caiga. Aguanta el mayor tiempo posible sin perder la línea. Si apoyas rodillas, muslos, cadera o abdomen, o rompes la alineación, recibes un aviso; al segundo, la prueba termina.',
- res:'Carrera de dos mil metros. Sales en pie tras las voces de a sus puestos y ya. Dosifica el esfuerzo: sal controlado, mantén un ritmo sostenible y aprieta en el último tramo. Desde dos mil veintiséis la distancia es de dos mil metros, así que trabaja el fondo desde el principio.',
- agi:'Circuito de agilidad y velocidad. Dos puntos a dieciséis metros, siete conos en zigzag y una pelota en el punto dos. Sales sentado, de espaldas, manos en las rodillas. A la voz de ya, haz la ida en eslalon pasando ambos pies por fuera de cada cono hasta coger la pelota, y vuelve a máxima velocidad. Si derribas un cono, cae la pelota o te equivocas de recorrido, se repite. Se permite una salida falsa.',
- nat:'Soltura acuática, cincuenta metros. Nada de forma continua, con el estilo que prefieras, en una piscina de al menos veinticinco metros. Sales del bordillo o del agua y terminas al tocar la pared. No te detengas, no te agarres a la corchera ni al bordillo y no te apoyes en el fondo. Un intento, con una salida nula permitida.'
-};
+const YT={pot:'flexiones técnica correcta ejecución',pla:'plancha isométrica técnica correcta core',res:'entrenamiento series 2000 metros técnica de carrera',agi:'ejercicios agilidad velocidad conos cambio de dirección',nat:'natación crol técnica respiración'};
+const DIAG_AGI='<svg viewBox="0 0 320 150" style="width:100%;height:100%;background:#0f1722"><line x1="40" y1="48" x2="280" y2="48" stroke="#39506e" stroke-width="1.5"/><line x1="40" y1="110" x2="280" y2="110" stroke="#39506e" stroke-width="1.5"/><circle cx="40" cy="79" r="7" fill="#fff"/><text x="40" y="135" font-size="10" fill="#9eb5d2" text-anchor="middle" font-family="Inter">P1</text><circle cx="280" cy="79" r="7" fill="#c9a227"/><text x="280" y="135" font-size="10" fill="#9eb5d2" text-anchor="middle" font-family="Inter">P2 · pelota</text><path d="M80 42 l6 10 h-12 z" fill="#e06d1a"/><path d="M140 42 l6 10 h-12 z" fill="#e06d1a"/><path d="M200 42 l6 10 h-12 z" fill="#e06d1a"/><path d="M260 42 l6 10 h-12 z" fill="#e06d1a"/><path d="M110 104 l6 10 h-12 z" fill="#e06d1a"/><path d="M170 104 l6 10 h-12 z" fill="#e06d1a"/><path d="M230 104 l6 10 h-12 z" fill="#e06d1a"/><path d="M40 79 L80 48 L110 110 L140 48 L170 110 L200 48 L230 110 L260 48 L280 79" fill="none" stroke="#5aa6ff" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M280 86 L40 86" fill="none" stroke="#fff" stroke-width="2"/><text x="160" y="20" font-size="10" fill="#9eb5d2" text-anchor="middle" font-family="Inter">ida en eslalon · vuelta recta · 16 m</text></svg>';
+const SCRIPT={pot:'Flexo-extensiones de brazos. Colócate en posición de tierra, manos bajo los hombros y cuerpo recto de la cabeza a los talones. Baja hasta tocar con la barbilla la almohadilla de diez centímetros y sube extendiendo del todo los brazos. Haz todas las que puedas en dos minutos. No cuentan si apoyas algo que no sean manos y pies, si no bajas y subes a la vez, o si no extiendes del todo. Solo un descanso; al segundo, termina.',pla:'Plancha isométrica. Apoya antebrazos y puntas de los pies, codos bajo los hombros y cuerpo recto, sin que la cadera suba ni caiga. Aguanta el mayor tiempo posible sin perder la línea. Si apoyas rodillas, muslos, cadera o abdomen, o rompes la alineación, recibes un aviso; al segundo, termina.',res:'Carrera de dos mil metros. Sales en pie tras las voces de a sus puestos y ya. Dosifica: sal controlado, mantén un ritmo sostenible y aprieta en el último tramo. Trabaja el fondo desde el principio.',agi:'Circuito de agilidad. Dos puntos a dieciséis metros, siete conos en zigzag y una pelota en el punto dos. Sales sentado, de espaldas. A la voz de ya, ida en eslalon pasando ambos pies por fuera de cada cono hasta coger la pelota, y vuelta a máxima velocidad. Si derribas un cono, cae la pelota o te equivocas, se repite. Una salida falsa permitida.',nat:'Soltura acuática, cincuenta metros. Nada continuo, estilo libre, en piscina de al menos veinticinco metros. Terminas al tocar la pared. No te detengas, no te agarres a la corchera ni toques fondo. Un intento, una salida nula permitida.'};
 function pintarFichas(){
-  let h='';
-  FICHAS.forEach(f=>{
-    const d=MIN[f.k];
-    h+='<div class="card"><h2>'+f.n+'</h2><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:2px 0 8px"><span class="pill">'+f.cual+'</span><button class="tutora" data-speak="'+f.k+'">🔊 Clase con la tutora virtual</button></div>'+
-      '<div class="media"><div><div class="fig">'+SVGS[f.k]+'</div><div style="font-size:11px;color:#5a6b82;text-align:center;margin-top:3px">'+f.cap+'</div></div>'+
-      '<div class="video"><div class="ttl">Vídeo · ejecución</div><div class="play"></div><div class="tag">en preparación</div></div></div>'+
-      '<p><b>Ejecución:</b> '+f.eje+'</p>'+
-      '<div class="grid2"><div class="box ok"><h4>Para que cuente</h4><ul>'+f.ok.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
-      '<div class="box warn"><h4>No cuenta / fin</h4><ul>'+f.no.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+
-      '<p style="margin-top:8px">Objetivo apto: <span class="mark">'+(d.dir==='min'?'≥ ':'≤ ')+fmt(d.H[0],d.unit)+' (H) · '+(d.dir==='min'?'≥ ':'≤ ')+fmt(d.M[0],d.unit)+' (M)</span> <span style="font-size:11.5px;color:#5a6b82">sin titulación</span></p></div>';
-  });
-  g('fichas').innerHTML=h;
+  g('fichas').innerHTML=FICHAS.map(f=>{const d=MIN[f.k];
+    const q=encodeURIComponent(YT[f.k]||f.n);
+    const media='<a class="media vidlink" href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener"><span class="play">▶</span><span class="vlab">Ver vídeos reales de técnica</span></a>';
+    const extra=f.diagrama?'<div class="media" style="margin-top:10px;aspect-ratio:auto;height:170px">'+DIAG_AGI+'</div>':'';
+    return '<div class="card"><h2>'+f.n+'</h2><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:2px 0 10px"><span class="pill">'+f.cual+'</span><button class="tutora" data-speak="'+f.k+'">🔊 Clase con la tutora virtual</button></div>'+
+    '<div class="grid2">'+media+'<div><p style="margin-top:0"><b>Ejecución.</b> '+f.eje+'</p></div></div>'+extra+
+    '<div class="grid2" style="margin-top:4px"><div class="box ok"><h4>Para que cuente</h4><ul>'+f.ok.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="box warn"><h4>No cuenta / fin</h4><ul>'+f.no.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+
+    '<p style="margin-top:8px">Objetivo apto: <span class="mark">'+(d.dir==='min'?'≥ ':'≤ ')+fmt(d.H[0],d.unit)+' (H) · '+(d.dir==='min'?'≥ ':'≤ ')+fmt(d.M[0],d.unit)+' (M)</span> <span class="small">sin titulación</span></p></div>';
+  }).join('');
   document.querySelectorAll('.tutora').forEach(b=>b.onclick=()=>speak(b,b.getAttribute('data-speak')));
 }
 let speaking=null;
-function speak(btn,k){if(!('speechSynthesis'in window)){btn.textContent='Voz no disponible';return;}
-  if(speaking===btn){speechSynthesis.cancel();return;}
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(SCRIPT[k]);u.lang='es-ES';u.rate=.98;
-  const v=speechSynthesis.getVoices().find(x=>/es(-|_)ES/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;
-  document.querySelectorAll('.tutora').forEach(b=>{b.classList.remove('on');b.textContent='🔊 Clase con la tutora virtual';});
-  btn.classList.add('on');btn.textContent='⏸ Parar';speaking=btn;
-  u.onend=()=>{btn.classList.remove('on');btn.textContent='🔊 Clase con la tutora virtual';speaking=null;};
-  speechSynthesis.speak(u);
-}
+function speak(btn,k){if(!('speechSynthesis'in window)){btn.textContent='Voz no disponible';return;}if(speaking===btn){speechSynthesis.cancel();return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(SCRIPT[k]);u.lang='es-ES';u.rate=.98;const v=speechSynthesis.getVoices().find(x=>/es(-|_)ES/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;document.querySelectorAll('.tutora').forEach(b=>{b.classList.remove('on');b.textContent='🔊 Clase con la tutora virtual';});btn.classList.add('on');btn.textContent='⏸ Parar';speaking=btn;u.onend=()=>{btn.classList.remove('on');btn.textContent='🔊 Clase con la tutora virtual';speaking=null;};speechSynthesis.speak(u);}
 
-/* ============ Entrenamiento: plan de 8 semanas ============ */
-const PLAN=[
- {s:'Semanas 1-2 · Base',foco:'Acostumbrar al cuerpo. Técnica y volumen suave.',dias:[
-   ['Lun','Fuerza: 4×máx flexiones (parar 2 antes del fallo) · plancha 3×20-30″ · core 10 min'],
-   ['Mar','Carrera suave 20-25 min a ritmo cómodo + 4 rectas progresivas'],
-   ['Jue','Agilidad: técnica de eslalon y cambios de dirección · 6×circuito suave'],
-   ['Vie','Natación 20 min técnica (series de 50 m suaves)'],
-   ['Sáb','Carrera continua 25-30 min']]},
- {s:'Semanas 3-4 · Construcción',foco:'Subir volumen y meter algo de intensidad.',dias:[
-   ['Lun','Fuerza: 5×flexiones · plancha 4×30-40″ · dominadas/remo si puedes'],
-   ['Mar','Series: 6×400 m a ritmo exigente, recuperando 90″'],
-   ['Jue','Agilidad a tope: 8×circuito cronometrado · velocidad 6×30 m'],
-   ['Vie','Natación 25-30 min, incluir 4×50 m fuertes'],
-   ['Sáb','Carrera continua 30-35 min']]},
- {s:'Semanas 5-6 · Específico',foco:'Acercar las sesiones a las pruebas reales.',dias:[
-   ['Lun','Fuerza específica: flexiones en formato test (2 min) · plancha máxima'],
-   ['Mar','2.000 m a ritmo objetivo + 4×200 m rápidos'],
-   ['Jue','Circuito de agilidad cronometrado (buscar marca) · velocidad'],
-   ['Vie','Natación: 50 m a tope + técnica'],
-   ['Sáb','Simulacro parcial (2-3 pruebas)']]},
- {s:'Semanas 7-8 · Afinar y descargar',foco:'Pulir, descansar y llegar fresco.',dias:[
-   ['Lun','Fuerza ligera de mantenimiento'],
-   ['Mar','2.000 m a ritmo, sin vaciarte'],
-   ['Jue','Agilidad y velocidad cortas, calidad sobre cantidad'],
-   ['Vie','Natación suave'],
-   ['Sáb','Simulacro completo (semana 7) · descanso y movilidad (semana 8)']]}
-];
-function pintarPlan(){
-  g('weeks').innerHTML=PLAN.map((w,i)=>'<div class="week'+(i===0?' open':'')+'"><div class="weekhead"><b>'+w.s+'</b><span style="color:#5a6b82;font-size:12px">'+w.foco+'</span></div><div class="weekbody">'+w.dias.map(d=>'<p style="margin:5px 0"><span class="daytag">'+d[0]+'</span>'+d[1]+'</p>').join('')+'</div></div>').join('');
-  document.querySelectorAll('.week .weekhead').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+/* ===== Entrenamiento adaptativo ===== */
+const PLANES={
+ 0:{dias:4,obj:'Construir base, técnica y constancia sin lesionarte. Meta de este nivel: LLEGAR al apto en las cinco pruebas.',
+   met:{
+     'Flexiones y core':'Flexiones al 50-60 % de tu máximo, 4-5 series, descanso 90 s, parando 2-3 repeticiones antes del fallo (así no te quemas). Si no llegas, apóyalas en rodillas o en una mesa. Suma 1-2 repeticiones por serie cada semana. Core: plancha 3×20-30 s.',
+     'Carrera 2.000 m':'Base aeróbica en carrera-caminata: alternas 2 min corriendo suave / 1 min andando, 20-30 min, a un ritmo que te deje hablar. 3 días por semana. Aquí se construye todo lo demás; no corras rápido todavía.',
+     'Agilidad':'Técnica del circuito a baja velocidad: frenar y reacelerar bien, pasar los conos por fuera. Tobillo fuerte: equilibrio a una pierna 3×30 s.',
+     'Natación':'Soltura y respiración antes que velocidad. 8-10×25 m con descanso amplio, cuidando la técnica de crol.'},
+   sem:[['Lun','Fuerza (flexiones + core) + movilidad'],['Mar','Carrera-caminata 25 min suave'],['Jue','Agilidad técnica + natación suave'],['Sáb','Carrera continua muy suave 25-30 min']],
+   meso:'Mesociclo de 8 semanas. Sem. 1-3: adaptación, volumen bajo. Sem. 4-6: subes un poco el volumen. Sem. 7: semana suave. Sem. 8: test general y recalculas tu nivel en el Punto de partida.'},
+ 1:{dias:4,obj:'Construir capacidad de trabajo e introducir intensidad controlada. Meta: pasar de «justo» a apto con margen.',
+   met:{
+     'Flexiones y core':'Dos métodos: (1) series al 70 % con técnica perfecta, 5×, descanso 75 s; (2) una vez por semana, formato test: máximas en 2 min. Tempo (bajar en 3 s) un día. Core: plancha 4×40-60 s + variantes.',
+     'Carrera 2.000 m':'Un día de series: 6×400 m a ritmo exigente recuperando 90 s andando. Un día de tirada continua 30-40 min cómoda. La combinación de las dos es lo que sube tu marca.',
+     'Agilidad':'Circuito cronometrado 6-8 repeticiones con descanso completo + velocidad lineal 6×30 m. Propiocepción de tobillo.',
+     'Natación':'Series de técnica y de ritmo: 8×50 m con 30-45 s de descanso. Respiración bilateral.'},
+   sem:[['Lun','Fuerza (series + core)'],['Mar','Series 6×400 m'],['Jue','Agilidad cronometrada + natación 8×50'],['Sáb','Tirada continua 30-40 min']],
+   meso:'8 semanas. Sem. 1-2: asientas los métodos. Sem. 3-5: subes repeticiones y bajas tiempos objetivo. Sem. 6: descarga. Sem. 7: afinas. Sem. 8: test. Si subes de nivel, el plan se ajusta solo.'},
+ 2:{dias:5,obj:'Preparación específica y buscar marca: entrenar parecido a las pruebas. Meta: pasar HOLGADO.',
+   met:{
+     'Flexiones y core':'Formato test (máximas en 2 min) 1×/sem + densidad (series cortas, descanso 30 s, para acumular volumen) + flexiones explosivas 1 día. Fuerza de base: fondos o press si tienes material. Core: planchas >90 s y con lastre, anti-rotación.',
+     'Carrera 2.000 m':'Series VO2: 5×1000 m a tu ritmo objetivo de prueba (ver tus ritmos abajo), recuperando 2-3 min. Un día de tempo/umbral 20 min continuo a ritmo exigente pero sostenible. Test de 2.000 m cada 3 semanas.',
+     'Agilidad':'Circuito a tope buscando marca, con descanso completo entre intentos. Velocidad 8×30 m. Trabaja la salida de espaldas.',
+     'Natación':'50 m a tope + técnica fina. Series 100 m a ritmo. Cuida el viraje y la llegada.'},
+   sem:[['Lun','Fuerza (test flexiones + core pesado)'],['Mar','Series 5×1000 a ritmo objetivo'],['Mié','Agilidad buscando marca + velocidad'],['Vie','Natación calidad + core'],['Sáb','Tempo 20 min o test parcial']],
+   meso:'8 semanas en bloques: carga (3 sem) → descarga (1) → carga (2) → afinamiento (1) → test (1). No encadenes muchas semanas duras seguidas sin una suave.'},
+ 3:{dias:5,obj:'Rendimiento: pulir marcas, mantener y gestionar la fatiga para llegar fino al examen. Meta: MANTENER y MEJORAR.',
+   met:{
+     'Flexiones y core':'Calidad alta: flexiones explosivas (con palmada) y, si controlas, con lastre ligero. 1 sesión test. Core avanzado: anti-rotación, plancha dinámica, 2-3 min.',
+     'Carrera 2.000 m':'Ritmo de competición: 2.000 m a ritmo objetivo + 4×200 m rápidos. Series cortas 400/600 por encima del ritmo de prueba. Afinas la última semana bajando volumen y manteniendo intensidad.',
+     'Agilidad':'Velocidad y cambios de dirección máximos, con recuperación completa (calidad, no cantidad). Simula el circuito entero cronometrado.',
+     'Natación':'50 m a tope cronometrado + técnica. Mantén 1 sesión por semana para no perder sensación de agua.'},
+   sem:[['Lun','Fuerza explosiva + core'],['Mar','2.000 m a ritmo competición + 4×200'],['Mié','Agilidad y velocidad máximas'],['Vie','Natación calidad'],['Sáb','Simulación de la prueba más débil + rodaje suave']],
+   meso:'Trabajas por sensaciones y marcas. Cuando ya pasas holgado, MANTENER cuesta poco: 3 sesiones por semana tocando las cinco pruebas bastan para no perder forma. Mete un pico de forma 2-3 semanas antes del examen.'}
+};
+function paceCard(pp){
+  const r=pp.marks&&pp.marks.res;if(!r)return '';
+  const km=r/2;                 // ritmo actual por km (seg)
+  const p1000=km;               // series de 1000 a ritmo de prueba
+  const p400=(km-8)*0.4;        // 400 algo más rápido que ritmo de prueba
+  const tempo=km+25;            // umbral/tempo por km
+  let tgt=pp.sexo==='H'?510:600;if(r<=tgt)tgt=r-30;const tgtKm=tgt/2;
+  return '<div class="card"><h2>🏃 Tus ritmos de carrera (de tu marca)</h2>'+
+    '<p class="lead">Calculados desde tu 2.000 m actual ('+mmss(r)+'). Úsalos en los días de series.</p>'+
+    '<div style="overflow-x:auto"><table><thead><tr><th class="l">Trabajo</th><th>Ritmo / tiempo</th><th class="l">Para qué</th></tr></thead><tbody>'+
+    '<tr><td class="l">Ritmo de prueba actual</td><td>'+mmss(km)+' /km</td><td class="l">tu ritmo de 2.000 m hoy</td></tr>'+
+    '<tr><td class="l">Series de 1.000 m (VO₂)</td><td>'+mmss(p1000)+'</td><td class="l">subir el techo aeróbico</td></tr>'+
+    '<tr><td class="l">Series de 400 m (velocidad)</td><td>'+mmss(p400)+'</td><td class="l">ritmo y zancada</td></tr>'+
+    '<tr><td class="l">Tempo / umbral</td><td>'+mmss(tempo)+' /km</td><td class="l">rodaje fuerte continuo 15-20 min</td></tr>'+
+    '</tbody></table></div>'+
+    '<div class="box ok"><h4>Tu objetivo</h4>Correr el 2.000 m en <b>'+mmss(tgt)+'</b> es ir holgado para tu caso: necesitas un ritmo de <b>'+mmss(tgtKm)+' /km</b>. Baja los tiempos de series poco a poco hasta rondar ese ritmo.</div></div>';
 }
+function pintarEntreno(){
+  const pp=read('ef_pp',null);
+  if(!pp||!pp.nv){
+    g('entreno-body').innerHTML='<div class="card"><h2>Tu plan a medida</h2><p class="lead">Para que la plataforma te abra tu plan según tu nivel, primero haz tu <b>Punto de partida</b> con tus marcas.</p><button class="btn primary" onclick="nav(\'inicio\')">Ir a Punto de partida</button></div>';
+    return;
+  }
+  const nv=pp.nv,P=PLANES[nv.lvl];
+  let metRows='';for(const k in P.met){metRows+='<tr><td class="l" style="width:150px"><b>'+k+'</b></td><td class="l">'+P.met[k]+'</td></tr>';}
+  let html='<div class="card"><h2>Tu plan de entrenamiento</h2>'+
+    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 8px"><span class="levelbadge lvl-'+nv.lvl+'">Nivel '+LVL[nv.lvl]+'</span><span class="small">media de baremo '+nv.avg+'/100 · apto en '+nv.apt+'/'+nv.tot+'</span></div>'+
+    '<p>'+P.obj+' <b>'+P.dias+' sesiones por semana.</b></p>'+
+    '<div class="box warn"><h4>Tu prioridad ahora</h4>Tus pruebas más flojas son <b>'+nv.weak.join(' y ')+'</b>: dales una sesión extra o más atención esta semana.</div>'+
+    '<h3>Métodos por prueba</h3><div style="overflow-x:auto"><table><tbody>'+metRows+'</tbody></table></div>'+
+    '<h3>Semana tipo</h3>'+P.sem.map(d=>'<p style="margin:5px 0"><span class="daytag">'+d[0]+'</span>'+d[1]+'</p>').join('')+
+    '<div class="box"><h4 style="color:var(--blue-d)">Progresión (mesociclo)</h4>'+P.meso+' Cada vez que mejores, vuelve al Punto de partida: cuando subas de nivel, el plan se ajusta solo.</div>'+
+    '</div>';
+  html+=paceCard(pp);
+  html+='<div class="card"><h2>📈 Registro de marcas</h2><p class="lead">Apunta tus marcas y mira tu progreso. Se guarda en este dispositivo.</p>'+
+    '<div class="form"><div class="field"><label>Fecha</label><input id="t-fecha" type="date"></div><div class="field"><label>Flexiones</label><input id="t-pot" inputmode="numeric" placeholder="reps"></div><div class="field"><label>Plancha</label><input id="t-pla" placeholder="2:10"></div><div class="field"><label>2.000 m</label><input id="t-res" placeholder="9:40"></div><div class="field"><label>Agilidad</label><input id="t-agi" placeholder="14,8"></div><div class="field"><label>Natación</label><input id="t-nat" placeholder="0:59"></div></div>'+
+    '<div style="margin-top:11px"><button class="btn primary" id="t-add">Guardar marca</button></div><div id="t-list" style="margin-top:12px"></div></div>';
+  g('entreno-body').innerHTML=html;
+  g('t-fecha').value=new Date().toISOString().slice(0,10);
+  g('t-add').onclick=addLog;pintarLog();
+}
+function addLog(){const r={fecha:g('t-fecha').value||new Date().toISOString().slice(0,10),pot:g('t-pot').value.trim(),pla:g('t-pla').value.trim(),res:g('t-res').value.trim(),agi:g('t-agi').value.trim(),nat:g('t-nat').value.trim()};if(!r.pot&&!r.pla&&!r.res&&!r.agi&&!r.nat)return;const a=read('ef_log',[]);a.push(r);a.sort((x,y)=>x.fecha<y.fecha?-1:1);store('ef_log',a);['t-pot','t-pla','t-res','t-agi','t-nat'].forEach(id=>g(id).value='');pintarLog();}
+function pintarLog(){const a=read('ef_log',[]);if(!g('t-list'))return;if(!a.length){g('t-list').innerHTML='<p class="small">Aún no has guardado marcas.</p>';return;}let h='<div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Flex</th><th>Plancha</th><th>2.000 m</th><th>Agil</th><th>Natac</th><th></th></tr></thead><tbody>';a.forEach((r,i)=>{h+='<tr><td>'+r.fecha+'</td><td>'+(r.pot||'—')+'</td><td>'+(r.pla||'—')+'</td><td>'+(r.res||'—')+'</td><td>'+(r.agi||'—')+'</td><td>'+(r.nat||'—')+'</td><td><button class="btn" data-del="'+i+'" style="padding:2px 7px">✕</button></td></tr>';});h+='</tbody></table></div>';g('t-list').innerHTML=h;document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=read('ef_log',[]);a.splice(+b.getAttribute('data-del'),1);store('ef_log',a);pintarLog();});}
 
-/* ============ Registro de marcas (localStorage) ============ */
-const LKEY='ef_marcas_v1';
-function loadLog(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]');}catch(e){return [];}}
-function saveLog(a){try{localStorage.setItem(LKEY,JSON.stringify(a));}catch(e){}}
-function pintarLog(){
-  const a=loadLog();
-  if(!a.length){g('t-list').innerHTML='<p style="color:#5a6b82;font-size:13px">Aún no has guardado marcas.</p>';return;}
-  let h='<table><thead><tr><th>Fecha</th><th>Flex</th><th>Plancha</th><th>2.000 m</th><th>Agil</th><th>Natac</th><th></th></tr></thead><tbody>';
-  a.forEach((r,i)=>{h+='<tr><td>'+r.fecha+'</td><td>'+(r.pot||'—')+'</td><td>'+(r.pla||'—')+'</td><td>'+(r.res||'—')+'</td><td>'+(r.agi||'—')+'</td><td>'+(r.nat||'—')+'</td><td><button class="btn" data-del="'+i+'" style="padding:3px 8px">✕</button></td></tr>';});
-  h+='</tbody></table>';
-  g('t-list').innerHTML=h;
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=loadLog();a.splice(+b.getAttribute('data-del'),1);saveLog(a);pintarLog();});
+/* ===== Nutrición ===== */
+function nCalc(){
+  const sexo=g('n-sexo').value,edad=+g('n-edad').value,peso=+g('n-peso').value,alt=+g('n-alt').value,act=+g('n-act').value,obj=+g('n-obj').value;
+  if(!edad||!peso||!alt){g('n-res').innerHTML='<div class="banner">Rellena edad, peso y altura.</div>';return;}
+  let bmr=10*peso+6.25*alt-5*edad+(sexo==='H'?5:-161);
+  let tdee=bmr*act;
+  let kcal=tdee+(obj===-1?-400:obj===1?300:0);
+  kcal=Math.round(kcal/10)*10;
+  const prot=Math.round(peso*(obj===1?2.0:1.8));
+  const gras=Math.round(peso*1.0);
+  const kcalPG=prot*4+gras*9;
+  const carb=Math.max(0,Math.round((kcal-kcalPG)/4));
+  store('ef_nutri',{kcal,prot,gras,carb});
+  g('n-res').innerHTML='<div class="kpi"><div class="b"><div class="v">'+kcal+'</div><div class="k">kcal / día</div></div><div class="b"><div class="v">'+prot+' g</div><div class="k">proteína</div></div><div class="b"><div class="v">'+carb+' g</div><div class="k">hidratos</div></div><div class="b"><div class="v">'+gras+' g</div><div class="k">grasa</div></div></div>'+
+    '<p class="small">Gasto estimado ~'+Math.round(tdee)+' kcal/día. Objetivo: '+(obj===-1?'perder grasa (déficit moderado)':obj===1?'ganar músculo (ligero superávit)':'mantener')+'. Reparte la proteína en 3-4 comidas.</p>';
+  g('food-card').style.display='';pintarFood();
 }
-function addLog(){
-  const r={fecha:g('t-fecha').value||new Date().toISOString().slice(0,10),pot:g('t-pot').value.trim(),pla:g('t-pla').value.trim(),res:g('t-res').value.trim(),agi:g('t-agi').value.trim(),nat:g('t-nat').value.trim()};
-  if(!r.pot&&!r.pla&&!r.res&&!r.agi&&!r.nat)return;
-  const a=loadLog();a.push(r);a.sort((x,y)=>x.fecha<y.fecha?-1:1);saveLog(a);
-  ['t-pot','t-pla','t-res','t-agi','t-nat'].forEach(id=>g(id).value='');
-  pintarLog();
+function pintarFood(){
+  const nutri=read('ef_nutri',null);const hoy=new Date().toISOString().slice(0,10);
+  let log=read('ef_food',{});if(log.d!==hoy)log={d:hoy,items:[]};store('ef_food',log);
+  const tot=log.items.reduce((a,b)=>a+(+b.k||0),0);
+  const target=nutri?nutri.kcal:null;
+  const pct=target?Math.min(100,Math.round(tot/target*100)):0;
+  let sum='<div class="kpi"><div class="b"><div class="v">'+tot+'</div><div class="k">kcal de hoy</div></div>'+(target?'<div class="b"><div class="v">'+Math.max(0,target-tot)+'</div><div class="k">te quedan</div></div><div class="b"><div class="v">'+target+'</div><div class="k">objetivo</div></div>':'')+'</div>';
+  if(target)sum+='<div class="bar"><i style="width:'+pct+'%;background:'+(tot>target?'#b42318':'#1a7f4b')+'"></i></div>'+(tot>target?'<p class="small" style="color:#b42318">Te has pasado del objetivo de hoy.</p>':'');
+  g('food-sum').innerHTML=sum;
+  let h=log.items.length?'<div style="overflow-x:auto"><table><thead><tr><th class="l">Alimento</th><th>Gramos</th><th>kcal</th><th></th></tr></thead><tbody>'+log.items.map((it,i)=>'<tr><td class="l">'+it.n+'</td><td>'+(it.g||'—')+'</td><td>'+it.k+'</td><td><button class="btn" data-fdel="'+i+'" style="padding:2px 7px">✕</button></td></tr>').join('')+'</tbody></table></div>':'<p class="small">Aún no has añadido alimentos hoy.</p>';
+  g('food-list').innerHTML=h;
+  document.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{const log=read('ef_food',{d:hoy,items:[]});log.items.splice(+b.getAttribute('data-fdel'),1);store('ef_food',log);pintarFood();});
 }
+function addFood(){const n=g('fd-n').value.trim(),gr=g('fd-g').value.trim(),k=parseInt(g('fd-k').value,10);if(!n||!k||isNaN(k))return;const hoy=new Date().toISOString().slice(0,10);let log=read('ef_food',{});if(log.d!==hoy)log={d:hoy,items:[]};log.items.push({n,g:gr,k});store('ef_food',log);g('fd-n').value='';g('fd-g').value='';g('fd-k').value='';pintarFood();}
 
-/* ============ Navegación ============ */
-const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',nutricion:'Nutrición',simulacros:'Simulacros'};
-function nav(sec){
-  document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));
-  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));
-  g('pagetitle').textContent=TITLES[sec]||'';
-  if('speechSynthesis'in window)speechSynthesis.cancel();
-  document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});
-}
+/* ===== Navegación ===== */
+const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',nutricion:'Nutrición',lesiones:'Prevención de lesiones'};
+function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>nav(n.getAttribute('data-sec')));
 g('btn-back').onclick=()=>{try{window.parent.postMessage('ef-close','*');}catch(e){}};
 
 /* init */
-g('calc').onclick=calc;
-g('clear').onclick=()=>{Object.values(IN).forEach(id=>g(id).value='');g('res').innerHTML='';};
-g('t-add').onclick=addLog;
-g('t-fecha').value=new Date().toISOString().slice(0,10);
-pintarFichas();pintarPlan();pintarLog();
+g('calc').onclick=calc;g('clear').onclick=()=>{Object.values(IN).forEach(id=>g(id).value='');g('res').innerHTML='';};
+g('n-calc').onclick=nCalc;g('fd-add').onclick=addFood;
+pintarFichas();
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
 </script>
 </body>
